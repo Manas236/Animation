@@ -5,7 +5,7 @@ from pathlib import Path
 from .draw import lines,STYLES
 
 CATALOG=json.loads(Path(__file__).with_name('catalog.json').read_text())
-ACTIONS={'orbit','growth','spread','flow'}
+ACTIONS={'orbit','growth','spread','flow','layers','branch'}
 def validate(plan):
     beats=plan['beats']
     if plan['version']!=1 or not 6<=len(beats)<=9: raise ValueError('Expected six to nine visual beats')
@@ -21,8 +21,15 @@ def plan(mode,value,seed,recent=()):
         item=random.Random(seed).choice(choices)
     else:
         scores=[sum(len(re.findall(r'\b'+key+r'\w*\b',value.lower())) for key in x['keys']) for x in CATALOG]
-        if not max(scores): raise ValueError('No supported visual plan. Try a catalogue topic or select a configured planning provider.')
-        item=CATALOG[scores.index(max(scores))]
+        # Structural coverage for original scripts outside the curated subject list.
+        patterns=[('layers',r'\b(layer|deposit|strat|stack)',['First layer','Later layers']),
+                  ('branch',r'\b(branch|doubl|bifurcat|fork)',['Origin','Branches']),
+                  ('flow',r'\b(route|transfer|relay|stage)',['Input','Output'])]
+        structure=next(((a,labels) for a,rx,labels in patterns if re.search(rx,value,re.I)),None)
+        if not max(scores) and mode=='script' and structure:
+            item=dict(topic=' '.join(value.split()[:6]).rstrip('.,:;?!')+'…',action=structure[0],labels=structure[1],source='User-supplied script; external claims unverified',sentences=[])
+        elif not max(scores): raise ValueError('No supported visual plan. Try a catalogue topic or select a configured planning provider.')
+        else: item=CATALOG[scores.index(max(scores))]
     sentences=item['sentences']
     if mode=='script':
         sentences=re.split(r'(?<=[.!?])\s+|\n+',value.strip())

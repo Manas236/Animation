@@ -62,7 +62,7 @@ def frame(beat,style,progress,models,w):
     kind=beat['action']
     phase=beat.get('phase',0)
     count=beat.get('phase_count',1)
-    if kind in ('growth','spread'):
+    if kind in ('growth','spread','layers','branch'):
         p=(phase+p)/count
     if kind=='orbit':
         p=(phase+p)/max(1,min(count,3))
@@ -84,7 +84,31 @@ def frame(beat,style,progress,models,w):
         token(180+101*math.cos(p*math.tau),282+52*math.sin(p*math.tau),12,1)
     elif kind=='spread':
         for k in range(16):
-            token(180+(k%4-1.5)*(25+21*p),281+(k//4-1.5)*(23+15*p),9,k)
+            disorder=max(0,1-p*1.7)
+            row,col=divmod(k,4)
+            x=180+(col-1.5)*(25+18*p)+(row%2-.5)*14*p
+            y=281+(row-1.5)*(23+12*p)
+            token(x+disorder*5*math.sin(17*p+k*2),y+disorder*5*math.cos(13*p+k*3),9,k)
+    elif kind=='layers':
+        for k in range(6):
+            fill=min(1,max(0,p*6-k))
+            if fill:
+                y=344-k*19
+                d.rounded_rectangle(box((60,y-17,60+236*fill,y)),radius=round(4*s),fill=accent if k%2 else fg)
+    elif kind=='branch':
+        for depth in range(4):
+            count_nodes=2**depth
+            y=222+depth*34
+            for k in range(count_nodes):
+                x=49+(k+.5)*262/count_nodes
+                if depth:
+                    parent=49+(k//2+.5)*262/(count_nodes/2)
+                    t=min(1,max(0,p*3-depth+1))
+                    if t<=0: continue
+                    x=parent+(x-parent)*t
+                    d.line(box((parent,y-34,x,y-34+34*t)),fill=fg,width=round(2*s))
+                    token(x,y-34+34*t,6,k)
+                else: token(x,y,7,k)
     else: raise ValueError('Unsupported diagram action')
     rows=lines(beat['text'],18,296)
     if len(rows)>5: raise ValueError('Caption exceeds five lines. Split the sentence.')
