@@ -66,7 +66,7 @@ def frame(beat,style,progress,models,w):
         p=(phase+p)/count
     if kind=='orbit':
         p=(phase+p)/max(1,min(count,3))
-    if kind=='flow' and phase%2:
+    if kind=='flow' and beat.get('reverse',False):
         p=1-p
     a,b=beat['labels']
     txt(44,189,a,14)
@@ -75,6 +75,9 @@ def frame(beat,style,progress,models,w):
         for x in (68,180,292):
             d.rounded_rectangle(box((x-20,263,x+20,310)),radius=round(6*s),outline=fg,width=round(2*s))
         d.line(box((68,286,292,286)),fill=fg,width=round(2*s))
+        stops=beat.get('stops',[])
+        for position,label in zip((68,180,292),stops):
+            txt(position,325,label,11,anchor='ma')
         token(68+224*p,286,12,0)
     elif kind in EXTENSIONS:
         EXTENSIONS[kind](d,box,token,p,accent)
@@ -95,6 +98,8 @@ def frame(beat,style,progress,models,w):
             if fill:
                 y=344-k*19
                 d.rounded_rectangle(box((60,y-17,60+236*fill,y)),radius=round(4*s),fill=accent if k%2 else fg)
+        k=min(5,int(p*6))
+        token(60+236*(p*6-k),315-k*19,7,k)
     elif kind=='branch':
         for depth in range(4):
             count_nodes=2**depth

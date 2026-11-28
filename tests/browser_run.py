@@ -23,7 +23,7 @@ def main():
     proc=server()
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path=shutil.which('chromium') or None,args=['--no-sandbox'])
+            browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or shutil.which('chromium') or None,args=['--no-sandbox'])
             page=browser.new_page()
             page.goto(url)
             page.locator('summary').click()

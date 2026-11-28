@@ -1,7 +1,122 @@
 [
- {"topic":"Why ice floats","keys":["ice","density","freezing"],"source":"https://www.usgs.gov/special-topics/water-science-school/science/water-density","action":"spread","labels":["Same molecule count","Increasing volume"],"sentences":["Why does ice rise to the surface of a glass?","Imagine following the same sixteen molecules as liquid water freezes.","In the liquid, the molecules can move past one another.","As ice forms, bonds hold them in a more open arrangement.","The same mass now occupies more space, so its density falls.","That lower density lets ordinary ice float in liquid water."]},
- {"topic":"How compound interest works","keys":["compound","interest","compounding"],"source":"https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest","action":"growth","labels":["Balance","Equal time intervals"],"sentences":["What happens when interest itself starts earning interest?","Picture a deposit earning a fixed positive rate each year.","At the end of year one, interest joins the original deposit.","The second year applies the same rate to a larger balance.","Each new addition becomes part of the base for the next calculation.","With no withdrawals or fees, those repeated increases trace a rising curve."]},
- {"topic":"How DNS finds an address","keys":["dns","resolver","hostname"],"source":"https://www.cloudflare.com/learning/dns/what-is-dns/","action":"flow","labels":["DNS query","DNS response"],"sentences":["How does a browser find the address behind a familiar name?","Your device asks a resolver for the address associated with that name.","A fresh cached answer lets the resolver reply straight away.","Otherwise it can follow referrals through the DNS hierarchy.","An authoritative server supplies the requested record if it exists.","The resolver returns the answer so your device can contact the destination."]},
- {"topic":"What keeps a satellite in orbit","keys":["orbit","satellite","gravity"],"source":"https://spaceplace.nasa.gov/how-orbits-work/en/","action":"orbit","labels":["Central body","Satellite trajectory"],"sentences":["What keeps a satellite moving around a planet?","The satellite already has a velocity directed along its path.","Gravity continually accelerates it toward the centre of the planet.","As it moves forward, its direction keeps turning inward.","At the right speed and height the surface curves away beneath it.","The satellite keeps falling freely while travelling around the planet."]},
- {"topic":"How a message travels by relay","keys":["relay","handoff","courier"],"source":"https://www.nps.gov/poex/learn/historyculture/index.htm","action":"flow","labels":["Departure","Destination"],"sentences":["How can a message travel farther than one horse can run?","Picture a route divided into stages between relay stations.","A rider carries the mail along the first stretch of trail.","At a station, a fresh horse takes over the work.","Across the route, riders and horses change while the mail moves onward.","Breaking the journey into stages keeps the message travelling toward its destination."]}
+  {
+    "topic": "Why ice floats",
+    "keys": [
+      "ice",
+      "density",
+      "freezing"
+    ],
+    "source": "https://www.usgs.gov/special-topics/water-science-school/science/water-density",
+    "action": "spread",
+    "labels": [
+      "Same molecule count",
+      "Increasing volume"
+    ],
+    "sentences": [
+      "Why does ice rise to the surface of a glass?",
+      "Imagine following the same sixteen molecules as liquid water freezes.",
+      "In the liquid, the molecules can move past one another.",
+      "As ice forms, bonds hold them in a more open arrangement.",
+      "The same mass now occupies more space, so its density falls.",
+      "That lower density lets ordinary ice float in liquid water."
+    ]
+  },
+  {
+    "topic": "How compound interest works",
+    "keys": [
+      "compound",
+      "interest",
+      "compounding"
+    ],
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest",
+    "action": "growth",
+    "labels": [
+      "Balance",
+      "Equal time intervals"
+    ],
+    "sentences": [
+      "What happens when interest itself starts earning interest?",
+      "Picture a deposit earning a fixed positive rate each year.",
+      "At the end of year one, interest joins the original deposit.",
+      "The second year applies the same rate to a larger balance.",
+      "Each new addition becomes part of the base for the next calculation.",
+      "With no withdrawals or fees, those repeated increases trace a rising curve."
+    ]
+  },
+  {
+    "topic": "How DNS finds an address",
+    "keys": [
+      "dns",
+      "resolver",
+      "hostname"
+    ],
+    "source": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+    "action": "flow",
+    "labels": [
+      "DNS query",
+      "DNS response"
+    ],
+    "sentences": [
+      "How does a browser find the address behind a familiar name?",
+      "Your device asks a resolver for the address associated with that name.",
+      "A fresh cached answer lets the resolver reply straight away.",
+      "Otherwise it can follow referrals through the DNS hierarchy.",
+      "An authoritative server supplies the requested record if it exists.",
+      "The resolver returns the answer so your device can contact the destination."
+    ],
+    "stops": [
+      "Device",
+      "Resolver",
+      "Authority"
+    ]
+  },
+  {
+    "topic": "What keeps a satellite in orbit",
+    "keys": [
+      "orbit",
+      "satellite",
+      "gravity"
+    ],
+    "source": "https://spaceplace.nasa.gov/how-orbits-work/en/",
+    "action": "orbit",
+    "labels": [
+      "Central body",
+      "Satellite trajectory"
+    ],
+    "sentences": [
+      "What keeps a satellite moving around a planet?",
+      "The satellite already has a velocity directed along its path.",
+      "Gravity continually accelerates it toward the centre of the planet.",
+      "As it moves forward, its direction keeps turning inward.",
+      "At the right speed and height the surface curves away beneath it.",
+      "The satellite keeps falling freely while travelling around the planet."
+    ]
+  },
+  {
+    "topic": "How a message travels by relay",
+    "keys": [
+      "relay",
+      "handoff",
+      "courier"
+    ],
+    "source": "https://www.nps.gov/poex/learn/historyculture/index.htm",
+    "action": "flow",
+    "labels": [
+      "Departure",
+      "Destination"
+    ],
+    "sentences": [
+      "How can a message travel farther than one horse can run?",
+      "Picture a route divided into stages between relay stations.",
+      "A rider carries the mail along the first stretch of trail.",
+      "At a station, a fresh horse takes over the work.",
+      "Across the route, riders and horses change while the mail moves onward.",
+      "Breaking the journey into stages keeps the message travelling toward its destination."
+    ],
+    "stops": [
+      "Rider",
+      "Station",
+      "Next rider"
+    ]
+  }
 ]

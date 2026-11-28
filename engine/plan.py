@@ -7,9 +7,19 @@ from .draw import lines,STYLES
 CATALOG=json.loads(Path(__file__).with_name('catalog.json').read_text())
 ACTIONS={'orbit','growth','spread','flow','layers','branch'}
 def validate(plan):
-    beats=plan['beats']
-    if plan['version']!=1 or not 6<=len(beats)<=9: raise ValueError('Expected six to nine visual beats')
+    if not isinstance(plan,dict) or not isinstance(plan.get('topic'),str) or not 1<=len(plan['topic'])<=120: raise ValueError('Invalid topic')
+    beats=plan.get('beats')
+    if not isinstance(beats,list): raise ValueError('Expected beat list')
+    if plan.get('version')!=1 or not 6<=len(beats)<=9: raise ValueError('Expected six to nine visual beats')
     for b in beats:
+        if not isinstance(b,dict) or not all(isinstance(b.get(k),str) for k in ('action','title','text')): raise ValueError('Malformed beat')
+        if not b['title'].strip() or not b['text'].strip() or not isinstance(b.get('labels'),list) or not all(isinstance(t,str) and t.strip() for t in b['labels']): raise ValueError('Invalid beat labels')
+        if set(b)-{'title','text','action','labels','phase','phase_count','stops','reverse'}: raise ValueError('Unknown scene fields')
+        phase,count=b.get('phase',0),b.get('phase_count',1)
+        if type(phase)!=int or type(count)!=int or not 0<=phase<count<=9: raise ValueError('Invalid phase')
+        stops=b.get('stops',[])
+        if not isinstance(stops,list) or len(stops)>3 or any(not isinstance(t,str) or len(t)>12 for t in stops): raise ValueError('Invalid route labels')
+        if type(b.get('reverse',False))!=bool: raise ValueError('Invalid route direction')
         if b['action'] not in ACTIONS or not 1<=len(b['text'])<=220: raise ValueError('Unsupported action or caption length')
         if len(b['labels'])!=2 or any(len(t)>25 for t in b['labels']): raise ValueError('Diagram label too long')
         if len(lines(b['title'],24,290))>3 or len(lines(b['text'],18,296))>5: raise ValueError('Text exceeds safe area')
@@ -42,4 +52,7 @@ def plan(mode,value,seed,recent=()):
     beats=[]
     for i,s in enumerate(sentences):
         beats.append(dict(title=item['topic'],action=item['action'],text=s,labels=item['labels'],phase=i,phase_count=len(sentences)))
+        if item.get('stops'):
+            beats[-1]['stops']=item['stops']
+            beats[-1]['reverse']=bool(re.search(r'\b(reply|replying|returns|response)\b',s,re.I))
     return validate(dict(version=1,topic=item['topic'],source=item['source'],evidence='User assertions require review' if mode=='script' else 'Curated topic summary',beats=beats))

@@ -1,0 +1,12 @@
+"""Internal isolated scene render entry point."""
+import sys
+from pathlib import Path
+from .doctor import encode
+from .jobs import read
+if __name__=='__main__':
+    job=Path(sys.argv[1])
+    i=int(sys.argv[2])
+    r=read(job/'request.json')
+    beat=read(job/'storyboard.json')['beats'][i]
+    n=read(job/'timeline.json')['frames'][i]
+    encode(job/'scene.tmp.mp4',beat,r['style'],n,360 if r['preview'] else 1080)

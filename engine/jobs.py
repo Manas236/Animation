@@ -115,7 +115,7 @@ def produce(d):
         dump(d/'storyboard.json',story)
     beats=story['beats']
     (d/'script.txt').write_text(r['value'] if r['mode']=='script' else ' '.join(b['text'] for b in beats),encoding='utf8')
-    dump(d/'sources.json',dict(source=story['source'],review=story['evidence']))
+    dump(d/'sources.json',dict(source=story['source'],review=story['evidence'],claims=[dict(id=f'c{i+1}',claim=b['text'],source=story['source']) for i,b in enumerate(beats)]))
     dump(d/'style.json',dict(name=r['style'],profile=STYLES[r['style']],version=1))
     if r['style'] in list(STYLES)[:2]: bake()
     status(d,'timing')
@@ -139,7 +139,7 @@ def produce(d):
             tmp=d/'scene.tmp.mp4'
             for attempt in range(2):
                 try:
-                    encode(tmp,b,r['style'],n,w)
+                    run([sys.executable,'-m','engine.render_scene',d,i],timeout=600)
                     qc(tmp,n,w,False)
                     break
                 except subprocess.SubprocessError:
@@ -161,6 +161,8 @@ def produce(d):
     ff([*args,'-c:v','copy','-c:a','aac','-t',str(r['duration']),'-movflags','+faststart','final.tmp.mp4'],d)
     status(d,'validating')
     dump(d/'ffprobe.json',qc(d/'final.tmp.mp4',sum(frames),w,r['voice'] or r['music']))
+    from .quality import measure
+    dump(d/'quality.json',measure(d/'final.tmp.mp4',r['voice'] or r['music']))
     ff(['-i','final.tmp.mp4','-vf',f'fps=1/{r["duration"]/6},scale=180:320,tile=3x2','-frames:v','1','sheet.jpg'],d)
     check_cancel(d)
     (d/'final.tmp.mp4').replace(d/'video.mp4')

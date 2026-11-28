@@ -1,1 +1,63 @@
 # Animated Education Studio
+
+Generate an original 30, 35 or 40 second portrait educational MP4 locally. Start chooses a concept from the offline catalogue. Topic selects a supported lesson. Script preserves your wording and plans six to nine animated beats. Download the finished file from the dashboard or use the CLI. No account or GPU is required for the default engine.
+
+## Install
+
+Use Python 3.11+, Blender with Cycles CPU support, FFmpeg and ffprobe with libx264, AAC and the **flite** speech filter, and DejaVu Sans or Arial. Tested versions are Python 3.12.14, Blender 4.3.2, FFmpeg 7.1.5 and Pillow 13.0.0. Node and Chromium are only needed for optional browser testing. Reserve 1 GB of working space in addition to installed applications. No model downloads for the baseline.
+
+**Windows PowerShell**. Install Python and Blender from their official distributions. Add the folder containing blender.exe to PATH. Install a full FFmpeg build from a distributor linked at ffmpeg.org/download.html and add its bin directory to PATH. Reopen PowerShell, clone the repository, then run these commands from its root.
+
+```powershell
+.\scripts\setup.ps1
+.\.venv\Scripts\python.exe -m engine serve
+```
+
+**Ubuntu 24.04**. The setup script installs system packages with apt, builds a private Python environment and runs diagnostics. On Linux distributions with suitable tools already installed, create a venv, install requirements.txt and run the same diagnostic.
+
+```bash
+bash scripts/setup.sh
+.venv/bin/python -m engine serve
+```
+
+Open **http://127.0.0.1:8765**. Start defaults to a full-quality narrated clay episode. Advanced settings include preview resolution, music and planner. A render survives a closed tab or dashboard server restart. Resume a stopped worker from the job list. Cancel takes effect at the next stage or scene boundary. Optional model adapters read environment variables from the launching shell. The example env file documents names and contains placeholders.
+
+## CLI
+
+Activate the venv or replace python with the venv executable.
+
+```bash
+python -m engine doctor
+python -m engine generate --auto --preview
+python -m engine generate --topic "compound interest" --style lowpoly_3d
+python -m engine generate --script examples/scripts/decision.txt --style flat_2d --no-voice --music
+python -m engine resume JOB_ID
+python -m engine.styles_demo
+python -m unittest discover -s tests
+```
+
+The output directory printed at startup contains video.mp4, sheet.jpg, timestamps, request, preserved script, storyboard, source records, assets, checkpoints and stream validation. Set STUDIO_OUTPUT to move it. STUDIO_THREADS sets encoder threads (1–8). Full and preview use the same renderer at 1080×1920 and 360×640, both 30 fps.
+
+## Coverage and authoring
+
+The baseline includes ice density, orbits, compound interest, DNS and relay transport. New scripts can use structural diagrams for branching decisions, accumulating layers and staged transfer. Start with a short script of six sentences. Unsupported plans or excessive reading time produce an error. Script words are preserved across captions; factual claims in supplied text need review. Matching keywords can select a diagram that only partially explains a passage. Review the MP4 before use.
+
+The scene contract lives in engine/plan.py. Each beat names its caption, title, labels and an allowlisted action. Styles share the semantic plan. Clay and low-poly use original transparent Cycles model views on a 2D stage. Paper uses offset cut shapes and flat style uses geometric diagrams. To extend the baseline, add sourced catalogue material or a reviewed renderer operation in engine/extensions.py and a corresponding allowed action. Jobs cannot load plugins by arbitrary path. Audio uses the local Flite SLT voice. Captions align to measured utterances, and an optional original two-note bed plays under narration.
+
+Ollama uses a running loopback service with OLLAMA_MODEL. Gemini additionally requires GEMINI_MODEL, GEMINI_API_KEY and STUDIO_ALLOW_CLOUD=yes. Cloud makes at most one request per job and may incur charges under the configured account. Leave cloud disabled unless the operator approves that use. No automatic cloud fallback. English is the implemented language.
+
+## Verification and handoff
+
+Run the slow integration targets as modules from the project root with a fresh STUDIO_OUTPUT for each run.
+
+```bash
+python -m tests.api_run
+python -m scripts.holdouts
+python -m pip install playwright
+python -m playwright install chromium
+python -m tests.browser_run
+```
+
+CHROMIUM_PATH may point to an installed Chromium binary. API and browser tests use loopback ports 18766 and 18765. Keep the production interface on loopback. Deploying a public service requires separate authentication and job quotas.
+
+See [PROGRESS.md](PROGRESS.md), [QA_REPORT.md](QA_REPORT.md), [DECISIONS.md](DECISIONS.md), [NEEDS_MANAS.md](NEEDS_MANAS.md) and the [development specification](docs/DEVELOPMENT_SPEC.md).
