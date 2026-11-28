@@ -60,6 +60,14 @@ def frame(beat,style,progress,models,w):
                 d.polygon([box((a+off,b+off)) for a,b in pts],fill=color)
         else: d.ellipse(box((x-r,y-r,x+r,y+r)),fill=accent)
     kind=beat['action']
+    phase=beat.get('phase',0)
+    count=beat.get('phase_count',1)
+    if kind in ('growth','spread'):
+        p=(phase+p)/count
+    if kind=='orbit':
+        p=(phase+p)/max(1,min(count,3))
+    if kind=='flow' and phase%2:
+        p=1-p
     a,b=beat['labels']
     txt(44,189,a,14)
     txt(315,367,b,14,anchor='ra')
