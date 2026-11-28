@@ -169,3 +169,4 @@ def produce(d):
 def launch(d):
     with (d/'worker.log').open('ab') as log:
         subprocess.Popen([sys.executable,'-m','engine','worker',d.name],stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=os.name!='nt')
+

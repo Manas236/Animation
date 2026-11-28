@@ -10,3 +10,4 @@ Holdout freeze 6c32c3f. Jobs in execution order:
 - How a message travels by relay a3f361905e0c4361b43260d75b94fda0 paper_cutout 6.5 s elapsed, 262456 bytes
 - Sediment can settle in layers at… 75a9b6732d434e71aa5af02f49e5986a clay_stopmotion 6.5 s elapsed, 128358 bytes
 - A binary decision tree begins with… 312b7d8d8e194da1bde9a988e3da6de1 flat_2d 6.2 s elapsed, 263793 bytes
+Reference sampled at 3-second intervals; used for general portrait pacing only. All educational scene geometry, copy and audio generated independently.
