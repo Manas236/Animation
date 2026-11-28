@@ -63,3 +63,7 @@ CHROMIUM_PATH may point to an installed Chromium binary. API and browser tests u
 See [PROGRESS.md](PROGRESS.md), [QA_REPORT.md](QA_REPORT.md), [DECISIONS.md](DECISIONS.md), [NEEDS_MANAS.md](NEEDS_MANAS.md) and the [development specification](docs/DEVELOPMENT_SPEC.md).
 
 The optional custom scene DSL supports normalized object placement, bounded shapes, labels, layers, camera zoom, translation, rotation, scale, opacity, highlighting and paths. See engine/scene_dsl.py and engine/director.py. STUDIO_WORKERS defaults to two concurrent rendering jobs; additional workers wait for a slot. Worker death is detected by the dashboard and orphaned jobs can resume. Run python -m tests.checkpoints_run to exercise worker termination and checkpoint integrity.
+
+## Download generated samples
+
+[Download the verified sample archive](https://github.com/Manas236/Animation/actions/runs/46164389596/artifacts/15271330556). Includes the narrated full-resolution ice episode, four style previews, five evaluation episodes, one seeded Auto episode, source and per-job validation evidence. GitHub may require sign-in. After the artifact expires, run the Render delivery samples workflow manually to create a fresh archive.

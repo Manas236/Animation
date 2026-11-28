@@ -22,3 +22,9 @@ M4 verified remote 1ce327d. Chromium fallback binary successfully exercised the 
 Optional live model, native Windows/Ubuntu and owner quality checks are open in NEEDS_MANAS.md. After resuming work, read this checklist and that file, run the unit tests, then select the relevant integration target. All checkouts use the repo root as the current working directory.
 
 Offline seeded numerical examples were exercised with seed 1. Fourteen local unit tests passed. Original media were generated in the execution workspace; durable delivery is pending.
+
+## Verified Ubuntu delivery
+
+GitHub Actions run [46164389596](https://github.com/Manas236/Animation/actions/runs/46164389596) passed at checkout 14660f56bb294be145601dd2a465d0fef7dd2fdf on the standard Ubuntu 24.04 runner. The workflow installed system packages, ran the unit suite, executed doctor and all four style comparisons, generated a full narrated ice video, five frozen-suite episodes and a seeded Auto preview, then packaged source, sample MP4s, contact sheets, technical evidence and SHA256SUMS. The Ubuntu run used distro Pillow. Windows/RTX and live model checks remain open.
+
+[Verified sample package](https://github.com/Manas236/Animation/actions/runs/46164389596/artifacts/15271330556), 2,564,794 bytes. Archive SHA-256: f41c1c7e1d73ab1b32b654850b216580c338284a83766ee7b599caf95f9dfae7. GitHub reports expiration on 26 February 2027.

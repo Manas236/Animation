@@ -43,3 +43,9 @@ Narrated full sample has 1,050 H.264 yuv420p frames, 30 fps, AAC mono, peak −1
 
 
 Supplemental voice-plus-music orbit job 5ce614e5f7ab4785962ebc26ea5ce7f9 passed at 40 seconds with peak −2.8 dBFS. Auto job a810e826530d48e98ab0ecf001d0b943 used a seeded 200-unit example at five percent.
+
+## Verified Ubuntu delivery
+
+GitHub Actions run [46164389596](https://github.com/Manas236/Animation/actions/runs/46164389596) passed at checkout 14660f56bb294be145601dd2a465d0fef7dd2fdf on the standard Ubuntu 24.04 runner. The workflow installed system packages, ran the unit suite, executed doctor and all four style comparisons, generated a full narrated ice video, five frozen-suite episodes and a seeded Auto preview, then packaged source, sample MP4s, contact sheets, technical evidence and SHA256SUMS. The Ubuntu run used distro Pillow. Windows/RTX and live model checks remain open.
+
+[Verified sample package](https://github.com/Manas236/Animation/actions/runs/46164389596/artifacts/15271330556), 2,564,794 bytes. Archive SHA-256: f41c1c7e1d73ab1b32b654850b216580c338284a83766ee7b599caf95f9dfae7. GitHub reports expiration on 26 February 2027.
