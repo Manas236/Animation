@@ -1,0 +1,1 @@
+A family tree can trace a person's ancestors through branching paths. Start with one person at the base of the diagram. Follow the first pair of lines to their two biological parents. Each parent has two biological parents of their own. That makes four grandparent positions and eight great-grandparent positions. The same ancestor can occupy more than one position in a real tree.

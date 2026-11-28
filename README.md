@@ -61,3 +61,5 @@ python -m tests.browser_run
 CHROMIUM_PATH may point to an installed Chromium binary. API and browser tests use loopback ports 18766 and 18765. Keep the production interface on loopback. Deploying a public service requires separate authentication and job quotas.
 
 See [PROGRESS.md](PROGRESS.md), [QA_REPORT.md](QA_REPORT.md), [DECISIONS.md](DECISIONS.md), [NEEDS_MANAS.md](NEEDS_MANAS.md) and the [development specification](docs/DEVELOPMENT_SPEC.md).
+
+The optional custom scene DSL supports normalized object placement, bounded shapes, labels, layers, camera zoom, translation, rotation, scale, opacity, highlighting and paths. See engine/scene_dsl.py and engine/director.py. STUDIO_WORKERS defaults to two concurrent rendering jobs; additional workers wait for a slot. Worker death is detected by the dashboard and orphaned jobs can resume. Run python -m tests.checkpoints_run to exercise worker termination and checkpoint integrity.

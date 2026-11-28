@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 from urllib.parse import urlsplit
-from .jobs import ROOT,create,folder,read,launch
+from .jobs import ROOT,create,folder,read,launch,public_state
 
 class Dashboard(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
@@ -34,11 +34,11 @@ class Dashboard(BaseHTTPRequestHandler):
                 launch(d)
                 return self.reply({'id':d.name},201)
             entries=sorted(ROOT.glob('*/state.json'),key=lambda p:p.stat().st_mtime,reverse=True)
-            return self.reply([dict(id=p.parent.name,**read(p),created=read(p.parent/'request.json')['created']) for p in entries[:50]])
+            return self.reply([dict(id=p.parent.name,**public_state(p.parent),created=read(p.parent/'request.json')['created']) for p in entries[:50]])
         if len(parts)==3 and parts[0]=='jobs':
             _,key,action=parts
             d=folder(key)
-            state=read(d/'state.json')
+            state=public_state(d)
             if post and action=='cancel':
                 (d/'cancel').touch()
                 return self.reply({'accepted':True})

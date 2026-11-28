@@ -13,16 +13,19 @@ MODELS=ROOT/'models'
 def run(args,**kw):
     return subprocess.run([str(x) for x in args],check=True,timeout=kw.pop('timeout',300),**kw)
 
-def bake():
-    if all((MODELS/f'{style}-{i}.png').exists() for style in list(STYLES)[:2] for i in range(8)): return
+def bake(diagnostic=False):
+    if not diagnostic and all((MODELS/f'{style}-{i}.png').exists() for style in list(STYLES)[:2] for i in range(8)): return
     ROOT.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ROOT) as temp:
         with (Path(temp)/'blender.log').open('w') as log:
-            result=subprocess.run(['blender','-b','-t','2','--python-exit-code','1','-P',str(Path(__file__).with_name('model.py')),'--',temp],stdout=log,stderr=log,timeout=300)
+            result=subprocess.run(['blender','-b','-t','2','--python-exit-code','1','-P',str(Path(__file__).with_name('model.py')),'--',*(['--studio-motion'] if diagnostic else []),temp],stdout=log,stderr=log,timeout=300)
         shutil.copyfile(Path(temp)/'blender.log',ROOT/'blender.log')
         result.check_returncode()
         expected=[f'{style}-{i}.png' for style in list(STYLES)[:2] for i in range(8)]
         if any(not (Path(temp)/name).is_file() for name in expected): raise RuntimeError('Incomplete Blender bake. Inspect blender.log.')
+        if diagnostic:
+            run(['ffmpeg','-v','error','-y','-framerate','30','-start_number','1','-i',Path(temp)/'motion'/'frame-%04d.png','-c:v','libx264','-pix_fmt','yuv420p',ROOT/'doctor-native-blender.mp4'])
+            run(['ffprobe','-v','error','-show_entries','stream=nb_frames,codec_name,width,height',ROOT/'doctor-native-blender.mp4'])
         MODELS.mkdir(exist_ok=True)
         for name in expected: (Path(temp)/name).replace(MODELS/name)
 
@@ -38,7 +41,7 @@ def encode(path,beat,style,n,w):
 def doctor():
     ROOT.mkdir(parents=True,exist_ok=True)
     print(json.dumps(dict(python=sys.version,platform=platform.platform(),free_bytes=shutil.disk_usage(ROOT).free,tools={k:shutil.which(k) for k in ('ffmpeg','ffprobe','blender','node','chromium','ollama','piper','nvidia-smi')}),indent=2))
-    bake()
+    bake(diagnostic=True)
     beat=dict(title='Orbital motion',action='orbit',labels=['Primary','Satellite'],text='The satellite follows a curved path around the primary.')
     for style in ('flat_2d','clay_stopmotion'):
         path=ROOT/f'doctor-{style}.mp4'

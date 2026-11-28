@@ -11,3 +11,33 @@ Holdout freeze 6c32c3f. Jobs in execution order:
 - Sediment can settle in layers at… 75a9b6732d434e71aa5af02f49e5986a clay_stopmotion 6.5 s elapsed, 128358 bytes
 - A binary decision tree begins with… 312b7d8d8e194da1bde9a988e3da6de1 flat_2d 6.2 s elapsed, 263793 bytes
 Reference sampled at 3-second intervals; used for general portrait pacing only. All educational scene geometry, copy and audio generated independently.
+
+## Final execution
+
+Debian 13 / x86-64 CPU-only execution on an AMD EPYC 7763 host with nine logical CPUs exposed. Native Cycles used two threads. Doctor rendered a genuine camera sequence with 90 Blender frames at 160×240 and composed a three-second MP4. The separate smoke renders are 360×640. The orbit comparison holds the same content and camera layout across four 300-frame videos.
+
+Frozen teaching engine 050cb31. Five new evaluation jobs covered computing, transport history, finance, genealogy and painting. The latter two scripts were supplied only after the freeze. Two additional script runs covered cell lineage and additive fabrication. No editing followed generation. Checked first-to-last frame sequences via six-frame contact sheets, validated all streams, decoded every completed file, and measured audio peak, pauses, blackness and motion. Delivery includes each job's own reports. Author scores below are subjective; independent listening and owner approval are open.
+
+| Episode | Clarity | Visual relevance | Style | Motion/composition | Text/audio coherence | Observation |
+|---|---:|---:|---:|---:|---:|---|
+| Ice density, narrated full | 2 | 2 | 1 | 1 | 2 | Constant molecule count and changing spacing are legible. Flat surface/cube insert differs from the clay molecule shot. |
+| DNS | 2 | 2 | 2 | 1 | 2 | Cache response and authority lookup take different paths. Root and TLD referrals are compressed. |
+| Courier relay | 2 | 2 | 1 | 1 | 2 | Three labelled stations explain handoff. Paper shadows are restrained and silhouettes simple. |
+| Compound interest | 2 | 2 | 1 | 1 | 2 | Increasing bar increments communicate reinvestment. The graph is qualitative. |
+| Family tree | 2 | 2 | 2 | 1 | 2 | Tree expands to eight positions. Shared ancestors are described only in captions. |
+| Paint layers | 2 | 2 | 1 | 1 | 2 | Cross section conveys application order. The accumulating stack stays in one camera framing. |
+| Cell lineage | 2 | 2 | 2 | 1 | 2 | Equal rounds of division are explicit in the narration; the tree represents lineage, not physical cell division. |
+| Printed layers | 2 | 2 | 1 | 1 | 2 | Layer sequence is clear; nozzle is a symbolic moving marker. |
+
+### CPU benchmarks
+
+Peak RSS is the Linux child-process high-water mark across the benchmark invocation. This is neither combined concurrent memory nor a GPU measurement. CPU seconds sum child user and system time. Jobs may overlap the independent holdout run.
+
+| Job | Output | Wall seconds | CPU seconds | Peak child RSS MiB | MP4 bytes |
+|---|---|---:|---:|---:|---:|
+| 1b149cce56c042b78529207cd6befe7d | 1080×1920, 35 s | 48.43 | 73.98 | 213.1 | 982931 |
+| 31688855987744cbb7edf3c9e0f64953 | 360×640, 35 s | 15.98 | 19.52 | 213.1 | 471870 |
+| 9c8b472b1a234448984290d65dd2829b | 360×640, 35 s | 9.08 | 12.59 | 213.1 | 169633 |
+
+Narrated full sample has 1,050 H.264 yuv420p frames, 30 fps, AAC mono, peak −1.8 dBFS and zero detected black intervals. Speech pauses are recorded in quality.json. Low-motion pose holds and static parts of diagrams can trigger the freeze detector. Closed-loop audio timing and engineering measurements do not establish naturalness of voice. The camera and poses are deliberately limited; these samples look like animated educational diagrams. The 3D styles use pre-rendered Blender views in the production compositor. No paid generation requests.
+

@@ -9,4 +9,4 @@ if __name__=='__main__':
     r=read(job/'request.json')
     beat=read(job/'storyboard.json')['beats'][i]
     n=read(job/'timeline.json')['frames'][i]
-    encode(job/'scene.tmp.mp4',beat,r['style'],n,360 if r['preview'] else 1080)
+    encode(job/(sys.argv[3] if len(sys.argv)>3 else 'scene.tmp.mp4'),beat,r['style'],n,360 if r['preview'] else 1080)

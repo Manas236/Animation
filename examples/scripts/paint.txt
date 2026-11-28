@@ -1,0 +1,1 @@
+A painting can be built in layers over a prepared surface. The first coat establishes the underlying field of colour. A later coat can cover parts of that first surface. Another pass adds a new band above the earlier material. Viewed in cross section, the order of these coats records their sequence. The lowest coat in this example was applied first.

@@ -16,6 +16,7 @@ from PIL import Image
 from .doctor import ROOT,MODELS,bake,run,encode
 from .draw import STYLES
 from .plan import plan
+from .scheduling import file_lock,capacity
 
 def dump(path,value):
     temp=path.with_suffix('.'+uuid.uuid4().hex+'.tmp')
@@ -78,23 +79,19 @@ def timing(d,beats,r):
 def check_cancel(d):
     if (d/'cancel').exists(): raise InterruptedError('Cancelled by user')
 
-@contextlib.contextmanager
-def lock(d):
-    f=(d/'lock').open('a+b')
+def public_state(d):
+    state=read(d/'state.json')
+    if state['stage'] in ('ready','failed','cancelled') or time.time()-state['updated']<5: return state
     try:
-        if os.name=='nt':
-            import msvcrt
-            f.seek(0); msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
-        else:
-            import fcntl
-            fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        yield
-    finally: f.close()
+        with file_lock(d/'lock'): return dict(state,stage='interrupted',error='Worker stopped. Resume to use verified scene checkpoints.')
+    except (BlockingIOError,PermissionError): return state
 
 def work(d):
-    with lock(d):
+    with file_lock(d/'lock'):
         if (d/'state.json').exists() and read(d/'state.json')['stage']=='ready' and (d/'video.mp4').exists(): return
-        try: produce(d)
+        try:
+            status(d,'queued')
+            with capacity(ROOT,lambda:(d/'cancel').exists()): produce(d)
         except InterruptedError as e: status(d,'cancelled',error=str(e))
         except Exception as e:
             status(d,'failed',error=str(e))
@@ -124,6 +121,14 @@ def produce(d):
     w=360 if r['preview'] else 1080
     assets=list(MODELS.glob(r['style']+'-*.png'))
     dump(d/'assets.json',[dict(path=p.name,creator='Procedural engine/model.py',sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in assets])
+    manifest=read(d/'assets.json')
+    for module in ('draw.py','extensions.py','scene_dsl.py'):
+        source=Path(__file__).with_name(module)
+        manifest.append(dict(path='engine/'+module,creator='Studio procedural illustrations',licence='Repository source',sha256=hashlib.sha256(source.read_bytes()).hexdigest()))
+    from .draw import font
+    face=Path(font(18).path)
+    manifest.append(dict(path=face.name,creator='System font',licence='Installed font licence; font file is not redistributed',sha256=hashlib.sha256(face.read_bytes()).hexdigest()))
+    dump(d/'assets.json',manifest)
     engine_hash=hashlib.sha256(b''.join(p.read_bytes() for p in sorted(Path(__file__).parent.glob('*.py')))).hexdigest()
     for i,(b,n) in enumerate(zip(beats,frames)):
         check_cancel(d)
@@ -136,10 +141,10 @@ def produce(d):
             try: qc(clip,n,w,False); reuse=True
             except (ValueError,subprocess.SubprocessError): pass
         if not reuse:
-            tmp=d/'scene.tmp.mp4'
+            tmp=d/f'scene-{uuid.uuid4().hex}.tmp.mp4'
             for attempt in range(2):
                 try:
-                    run([sys.executable,'-m','engine.render_scene',d,i],timeout=600)
+                    run([sys.executable,'-m','engine.render_scene',d,i,tmp.name],timeout=600)
                     qc(tmp,n,w,False)
                     break
                 except subprocess.SubprocessError:

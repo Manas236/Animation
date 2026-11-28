@@ -56,3 +56,25 @@ for style in ("clay_stopmotion", "lowpoly_3d"):
         scene.render.filepath = str(out / f"{style}-{pose}.png")
         bpy.ops.render.render(write_still=True)
     bpy.data.objects.remove(obj, do_unlink=True)
+
+if '--studio-motion' in sys.argv:
+    # Render a true 90-frame camera sequence in addition to the reusable atlas.
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.49,segments=24,ring_count=12)
+    primary=bpy.context.object
+    primary.data.materials.append(mat)
+    bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=.18,subdivisions=1)
+    satellite=bpy.context.object
+    scene.render.film_transparent=False
+    scene.render.resolution_x=160
+    scene.render.resolution_y=240
+    camera.data.ortho_scale=4.2
+    for f in range(1,91):
+        a=math.tau*(f-1)/90
+        satellite.location=(1.02*math.cos(a),.65*math.sin(a),.12)
+        satellite.keyframe_insert(data_path='location',frame=f)
+    scene.frame_start=1
+    scene.frame_end=90
+    scene.render.fps=30
+    scene.render.filepath=str(out/'motion'/'frame-')
+    bpy.ops.render.render(animation=True)

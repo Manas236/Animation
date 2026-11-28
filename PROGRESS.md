@@ -7,3 +7,16 @@ M2 remote 1e15c25. M3 froze renderer and planner at 6c32c3f before executing scr
 M3 remote 4c423b7. M4: tests/api_run.py on a fresh output root passed auto/voice, script/music, failed job, cancellation, resume, HTTP server restart, status refresh and both real downloads with decode. Browser test provided; the bundled Chromium wrapper points to a missing binary.
 
 M4 verified remote 1ce327d. Chromium fallback binary successfully exercised the actual dashboard buttons, error display, worker restart survival and download in tests/browser_run.py. M5 base cfc607c includes CPU-only isolated scene workers, signal QC and install scripts. Fresh Pillow installation and doctor passed in an isolated Python venv. Declarative object/action schema now supports controlled geometry, transformations, paths and camera presets. Frozen rerun pending below.
+
+## Delivery checklist
+
+| Gate | Evidence |
+|---|---|
+| M0 environment and rendering | 93c617a plus final native Blender diagnostic. Fresh venv installed Pillow 13.0.0. doctor exited 0 and produced both renderer routes and an actual 90-frame native animation. |
+| M1 styles | 1bf361b. Four 10-second comparison videos and a contact sheet. Registered growth primitive and bounded custom scene compiler covered by tests. |
+| M2 script to video | 1e15c25 and 050cb31. Full narrated and silent captioned execution, no manual edits. |
+| M3 frozen generalisation | 6c32c3f initial freeze, evaluated at 4c423b7. Expanded freeze 050cb31: scripts/frozen_suite.py cases passed, including family-tree and paint first supplied after the freeze. See QA_REPORT for limits. |
+| M4 one-click jobs | 1ce327d. Chromium integration passed twice including reload, cancel, resume, server restart, second script submission, error display and downloaded MP4 inspection. Separate HTTP-level run also passed. |
+| M5 packaging and QA | 13 automated unit tests passed. tests/checkpoints_run.py killed a worker and verified scene reuse, cache invalidation and idempotence. Final CPU benchmarks and eight sample streams in QA_REPORT and delivery package. |
+
+Optional live model, native Windows/Ubuntu and owner quality checks are open in NEEDS_MANAS.md. After resuming work, read this checklist and that file, run the unit tests, then select the relevant integration target. All checkouts use the repo root as the current working directory.
