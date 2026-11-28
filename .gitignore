@@ -1,0 +1,10 @@
+.env*
+!.env.example
+outputs/
+*.mp4
+*.wav
+*.onnx
+*.gguf
+.venv/
+__pycache__/
+.pytest_cache/
