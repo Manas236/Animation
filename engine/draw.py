@@ -2,6 +2,7 @@
 from functools import lru_cache
 import math
 from pathlib import Path
+from .extensions import EXTENSIONS
 from PIL import Image, ImageDraw, ImageFont
 
 STYLES = {
@@ -67,16 +68,8 @@ def frame(beat,style,progress,models,w):
             d.rounded_rectangle(box((x-20,263,x+20,310)),radius=round(6*s),outline=fg,width=round(2*s))
         d.line(box((68,286,292,286)),fill=fg,width=round(2*s))
         token(68+224*p,286,12,0)
-    elif kind=='growth':
-        for k in range(7):
-            height=18*(1.31**k)*min(1,max(0,7*p-k)+.12)
-            x=56+k*40
-            d.rectangle(box((x,335-height,x+20,335)),fill=accent)
-            token(x+10,335-height,8,k)
-    elif kind=='divide':
-        for k in range(8):
-            x=64+33*k
-            token(x,285+((k%2)*2-1)*42*p,10,k)
+    elif kind in EXTENSIONS:
+        EXTENSIONS[kind](d,box,token,p,accent)
     elif kind=='orbit':
         d.ellipse(box((79,230,281,334)),outline=fg,width=max(1,round(s)))
         token(180,282,20,0)
