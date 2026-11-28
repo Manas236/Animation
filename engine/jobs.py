@@ -33,13 +33,14 @@ def status(d,stage,**info):
     dump(d/'state.json',dict(stage=stage,updated=time.time(),**info))
     with (d/'events.jsonl').open('a') as f: f.write(json.dumps(dict(stage=stage,time=time.time(),**info))+'\n')
 
-def create(mode='auto',value='',style='clay_stopmotion',duration=35,voice=True,preview=False,music=False,provider='baseline',seed=None):
+def create(mode='auto',value='',style='clay_stopmotion',duration=35,voice=True,preview=False,music=False,provider='baseline',seed=None,profile='fast'):
     if mode not in ('auto','topic','script') or style not in STYLES or duration not in (30,35,40): raise ValueError('Invalid mode, style or duration')
     if provider not in ('baseline','ollama','gemini'): raise ValueError('Unknown provider')
     if not isinstance(value,str) or len(value)>4000 or (mode!='auto' and not value.strip()): raise ValueError('Supply a topic or script of up to 4000 characters')
     if any(type(v)!=bool for v in (voice,preview,music)): raise ValueError('Expected boolean audio and resolution options')
     if mode=='script' and len(value.split())>duration*3: raise ValueError('Script exceeds three words per second. Shorten it or extend duration.')
-    req=dict(mode=mode,value=value,style=style,duration=duration,voice=voice,preview=preview,music=music,provider=provider,seed=secrets.randbits(32) if seed is None else int(seed),created=time.time())
+    if profile not in ('fast','balanced','quality'): raise ValueError('Invalid render profile')
+    req=dict(profile=profile,mode=mode,value=value,style=style,duration=duration,voice=voice,preview=preview,music=music,provider=provider,seed=secrets.randbits(32) if seed is None else int(seed),created=time.time())
     d=folder(uuid.uuid4().hex)
     d.mkdir(parents=True)
     dump(d/'request.json',req)
@@ -114,7 +115,7 @@ def produce(d):
     (d/'script.txt').write_text(r['value'] if r['mode']=='script' else ' '.join(b['text'] for b in beats),encoding='utf8')
     dump(d/'sources.json',dict(source=story['source'],review=story['evidence'],claims=[dict(id=f'c{i+1}',claim=b['text'],source=story['source']) for i,b in enumerate(beats)]))
     dump(d/'style.json',dict(name=r['style'],profile=STYLES[r['style']],version=1))
-    if r['style'] in list(STYLES)[:2]: bake()
+    if r.get('profile','fast')=='fast' and r['style'] in list(STYLES)[:2]: bake()
     status(d,'timing')
     frames,speed=timing(d,beats,r)
     dump(d/'timeline.json',dict(frames=frames,speech_speed=speed,fps=30))
@@ -135,7 +136,7 @@ def produce(d):
         status(d,'rendering',scene=i+1,total=len(beats))
         clip=d/f'scene{i}.mp4'
         stamp=d/f'scene{i}.json'
-        digest=hashlib.sha256(json.dumps([b,n,w,r['style'],r['seed'],engine_hash,read(d/'assets.json')],sort_keys=True).encode()).hexdigest()
+        digest=hashlib.sha256(json.dumps([b,n,w,r.get('profile','fast'),r['style'],r['seed'],engine_hash,read(d/'assets.json')],sort_keys=True).encode()).hexdigest()
         reuse=False
         if stamp.exists() and read(stamp)==digest and clip.exists():
             try: qc(clip,n,w,False); reuse=True
@@ -144,7 +145,7 @@ def produce(d):
             tmp=d/f'scene-{uuid.uuid4().hex}.tmp.mp4'
             for attempt in range(2):
                 try:
-                    run([sys.executable,'-m','engine.render_scene',d,i,tmp.name],timeout=600)
+                    run([sys.executable,'-m','engine.render_scene',d,i,tmp.name],timeout=1800)
                     qc(tmp,n,w,False)
                     break
                 except subprocess.SubprocessError:

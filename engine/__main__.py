@@ -22,6 +22,7 @@ def main():
     gen.add_argument('--preview',action='store_true')
     gen.add_argument('--no-voice',action='store_true')
     gen.add_argument('--music',action='store_true')
+    gen.add_argument('--profile',choices=('fast','balanced','quality'),default='fast')
     gen.add_argument('--seed',type=int)
     a=p.parse_args()
     if a.cmd=='serve':
@@ -30,7 +31,7 @@ def main():
     if a.cmd=='doctor': return doctor()
     if a.cmd=='generate':
         mode='script' if a.script else 'topic' if a.topic else 'auto'
-        d=create(mode,a.script.read_text(encoding='utf8') if a.script else a.topic or '',a.style,a.duration,not a.no_voice,a.preview,a.music,a.provider,a.seed)
+        d=create(mode,a.script.read_text(encoding='utf8') if a.script else a.topic or '',a.style,a.duration,not a.no_voice,a.preview,a.music,a.provider,a.seed,a.profile)
     else:
         d=folder(a.id)
         if a.cmd=='resume': (d/'cancel').unlink(missing_ok=True)
