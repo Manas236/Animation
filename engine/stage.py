@@ -31,6 +31,7 @@ def compile_stage(b):
                 else: poses.extend([dict(t=t0,scale=1),dict(t=(t0+t1)/2,scale=1.2),dict(t=t1,scale=1)])
             asset=o['shape']
             if o['id'].startswith('station') and 'DNS' in b['title']: asset='server'
+            if b.get('teaching') and o['id']!='cargo':asset=b['teaching']['asset']
             if o['id']=='ice': asset='ice'
             if o['id']=='surface': asset='water'
             actors.append(actor(o['id'],asset,at,[max(.07,o['size']*4)]*3,o.get('ink','accent'),poses,text=o.get('text',''),points=o.get('points',[])))

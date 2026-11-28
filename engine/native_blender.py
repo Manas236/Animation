@@ -21,9 +21,10 @@ scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='JPEG'
 scene.render.image_settings.quality=92
 scene.render.filepath=cfg['prefix']
-scene.world.color=(.42,.42,.42)
+scene.world.color=(.6,.6,.6)
 style=cfg['style']
 palette={'clay_stopmotion':[(.86,.22,.09),(.96,.64,.17),(.10,.39,.40),(.88,.68,.46)],'lowpoly_3d':[(.12,.65,.60),(.96,.46,.09),(.19,.29,.44),(.14,.20,.29)],'flat_2d':[(.24,.25,.83),(.98,.48,.18),(.25,.44,.56),(.75,.83,.94)],'paper_cutout':[(.74,.20,.13),(.91,.60,.24),(.16,.35,.33),(.83,.72,.53)]}[style]
+registry=json.loads(Path(__file__).with_name('props.json').read_text())['assets']
 materials={}
 def material(role):
     if role in materials:return materials[role]
@@ -32,6 +33,7 @@ def material(role):
     rgb=dict(zip(('accent','gold','muted','floor'),palette)).get(role,(.13,.32,.46))
     bs.inputs['Base Color'].default_value=(*rgb,1)
     bs.inputs['Roughness'].default_value=.82
+    if role=='leaf':bs.inputs['Base Color'].default_value=(.15,.51,.19,1)
     if role=='glass':
         bs.inputs['Base Color'].default_value=(.26,.73,.9,1)
         bs.inputs['Transmission Weight'].default_value=.42
@@ -66,7 +68,9 @@ def build(a):
     root=bpy.data.objects.new(a['id'],None);scene.collection.objects.link(root)
     k=a['asset'];role=a['color']
     def part(kind,pos,size,color=role):return mesh(kind,pos,size,color,root)
-    if k in ('ice','water'):
+    if k in registry:
+        for kind,pos,size,color in registry[k]:part(kind,pos,size,color)
+    elif k in ('ice','water'):
         part('cube',(0,0,0),(1,1,1) if k=='ice' else (3.2,1.6,.10),'glass')
     elif k=='molecule':
         part('sphere',(0,0,0),(1,1,1))
