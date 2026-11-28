@@ -1,5 +1,6 @@
 import json
 import math
+import os
 from pathlib import Path
 import tempfile
 from PIL import Image,ImageDraw
@@ -13,6 +14,12 @@ def render(d,path,beat,r,n,w,index):
     fps=8 if style in ('paper_cutout','clay_stopmotion') else 15
     poses=max(2,math.ceil(n*fps/30))
     stage=check_stage(compile_stage(beat))
+    for name,allowed in {'stage':('plinth','floor','bare'),'lighting':('softbox','daylight'),'camera':('perspective','orthographic')}.items():
+        value=os.getenv('STUDIO_'+name.upper(),stage[name])
+        if value not in allowed:raise ValueError('Invalid stage setting: '+name)
+        stage[name]=value
+    stage['background']=os.getenv('STUDIO_BACKGROUND','studio')
+    if stage['background'] not in ('studio','warm','cool'):raise ValueError('Invalid studio background')
     height=w*16//9
     stage_h=(height*59//100)//2*2
     with tempfile.TemporaryDirectory(dir=d) as td:

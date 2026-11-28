@@ -37,7 +37,7 @@ scene.render.image_settings.quality=92
 scene.render.filepath=cfg['prefix']
 scene.world.color=(.6,.6,.6)
 scene.world.use_nodes=True
-scene.world.node_tree.nodes.get('Background').inputs[0].default_value=(.47,.50,.48,1)
+scene.world.node_tree.nodes.get('Background').inputs[0].default_value={'studio':(.47,.50,.48,1),'cool':(.20,.34,.52,1),'warm':(.64,.45,.29,1)}[cfg.get('background','studio')]
 style=cfg['style']
 palette={'clay_stopmotion':[(.86,.22,.09),(.96,.64,.17),(.10,.39,.40),(.88,.68,.46)],'lowpoly_3d':[(.12,.65,.60),(.96,.46,.09),(.19,.29,.44),(.14,.20,.29)],'flat_2d':[(.24,.25,.83),(.98,.48,.18),(.25,.44,.56),(.75,.83,.94)],'paper_cutout':[(.74,.20,.13),(.91,.60,.24),(.16,.35,.33),(.83,.72,.53)]}[style]
 registry=json.loads(Path(__file__).with_name('props.json').read_text())['assets']
@@ -133,8 +133,8 @@ def build(a):
     return root
 
 roots={a['id']:build(a) for a in cfg['actors']}
-mesh('cube',(0,1,-.34),(30,30,.22),'floor')
-mesh('cylinder',(0,0,-.11),(3.8,2.7,.11),'muted')
+if cfg['stage']!='bare':mesh('cube',(0,1,-.34),(30,30,.22),'floor')
+if cfg['stage']=='plinth':mesh('cylinder',(0,0,-.11),(3.8,2.7,.11),'muted')
 def light(pos,energy,size):
     bpy.ops.object.light_add(type='AREA',location=pos);o=bpy.context.object
     o.data.energy=energy;o.data.size=size;o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()

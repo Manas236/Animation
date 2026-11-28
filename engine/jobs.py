@@ -144,7 +144,7 @@ def produce(d):
         status(d,'rendering',scene=i+1,total=len(beats))
         clip=d/f'scene{i}.mp4'
         stamp=d/f'scene{i}.json'
-        digest=hashlib.sha256(json.dumps([b,n,w,r.get('profile','fast'),r['style'],r['seed'],engine_hash,read(d/'assets.json')],sort_keys=True).encode()).hexdigest()
+        digest=hashlib.sha256(json.dumps([b,n,w,r.get('profile','fast'),{k:os.getenv(k) for k in ('STUDIO_STAGE','STUDIO_LIGHTING','STUDIO_CAMERA','STUDIO_BACKGROUND','STUDIO_BLENDER_DEVICE')},r['style'],r['seed'],engine_hash,read(d/'assets.json')],sort_keys=True).encode()).hexdigest()
         reuse=False
         if stamp.exists() and read(stamp)==digest and clip.exists():
             try: qc(clip,n,w,False); reuse=True
