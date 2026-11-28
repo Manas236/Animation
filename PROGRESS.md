@@ -20,3 +20,5 @@ M4 verified remote 1ce327d. Chromium fallback binary successfully exercised the 
 | M5 packaging and QA | 13 automated unit tests passed. tests/checkpoints_run.py killed a worker and verified scene reuse, cache invalidation and idempotence. Final CPU benchmarks and eight sample streams in QA_REPORT and delivery package. |
 
 Optional live model, native Windows/Ubuntu and owner quality checks are open in NEEDS_MANAS.md. After resuming work, read this checklist and that file, run the unit tests, then select the relevant integration target. All checkouts use the repo root as the current working directory.
+
+Offline seeded numerical examples were exercised with seed 1. Fourteen local unit tests passed. Original media were generated in the execution workspace; durable delivery is pending.

@@ -41,3 +41,8 @@ class Quality(unittest.TestCase):
             (d/'cancel').touch()
             jobs.work(d)
             self.assertEqual(jobs.read(d/'state.json')['stage'],'cancelled')
+
+    def test_seeded_auto_example(self):
+        a=plan('auto','',1)
+        self.assertEqual(a,plan('auto','',1))
+        self.assertEqual(a['beats'][0]['values'][:2],[200,210])

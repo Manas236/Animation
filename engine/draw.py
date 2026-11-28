@@ -83,17 +83,18 @@ def frame(beat,style,progress,models,w):
             txt(position,325,label,11,anchor='ma')
         token(68+224*p,286,12,0)
     elif kind in EXTENSIONS:
-        EXTENSIONS[kind](d,box,token,p,accent)
+        EXTENSIONS[kind](d,box,token,p,accent,beat.get('values'))
     elif kind=='orbit':
         d.ellipse(box((79,230,281,334)),outline=fg,width=max(1,round(s)))
         token(180,282,20,0)
         token(180+101*math.cos(p*math.tau),282+52*math.sin(p*math.tau),12,1)
     elif kind=='spread':
-        for k in range(16):
+        side=math.isqrt(beat.get('count',16))
+        for k in range(side**2):
             disorder=max(0,1-p*1.7)
-            row,col=divmod(k,4)
-            x=180+(col-1.5)*(25+18*p)+(row%2-.5)*14*p
-            y=281+(row-1.5)*(23+12*p)
+            row,col=divmod(k,side)
+            x=180+(col-(side-1)/2)*(25+18*p)+(row%2-.5)*14*p
+            y=281+(row-(side-1)/2)*(23+12*p)
             token(x+disorder*5*math.sin(17*p+k*2),y+disorder*5*math.cos(13*p+k*3),9,k)
     elif kind=='layers':
         for k in range(6):

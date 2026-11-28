@@ -41,3 +41,5 @@ Peak RSS is the Linux child-process high-water mark across the benchmark invocat
 
 Narrated full sample has 1,050 H.264 yuv420p frames, 30 fps, AAC mono, peak −1.8 dBFS and zero detected black intervals. Speech pauses are recorded in quality.json. Low-motion pose holds and static parts of diagrams can trigger the freeze detector. Closed-loop audio timing and engineering measurements do not establish naturalness of voice. The camera and poses are deliberately limited; these samples look like animated educational diagrams. The 3D styles use pre-rendered Blender views in the production compositor. No paid generation requests.
 
+
+Supplemental voice-plus-music orbit job 5ce614e5f7ab4785962ebc26ea5ce7f9 passed at 40 seconds with peak −2.8 dBFS. Auto job a810e826530d48e98ab0ecf001d0b943 used a seeded 200-unit example at five percent.
