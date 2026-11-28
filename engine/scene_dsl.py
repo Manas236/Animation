@@ -49,7 +49,7 @@ def check(scene):
     if scene.get('camera','fixed') not in ('fixed','push_in','pull_back'): raise ValueError('Unknown camera preset')
     return scene
 
-def draw(canvas,scene,style,profile,progress,model,models,font):
+def draw(canvas,scene,style,profile,progress,model,models,font,asset=None):
     bg,fg,accent,panel,_=profile
     scale=canvas.width/360
     width,height=round(284*scale),round(146*scale)
@@ -78,7 +78,10 @@ def draw(canvas,scene,style,profile,progress,model,models,font):
         shape=obj['shape']
         color={'ink':fg,'accent':accent,'muted':'#889296'}[obj.get('ink','accent')]
         tile=Image.new('RGBA',(n+4,n+4));d=ImageDraw.Draw(tile)
-        if shape=='sphere' and style in ('clay_stopmotion','lowpoly_3d'):
+        from .illustration import illustrate
+        icon=illustrate(asset,n,accent,fg,style) if asset and obj['id']!='cargo' else None
+        if icon is not None: tile=icon
+        elif shape=='sphere' and style in ('clay_stopmotion','lowpoly_3d'):
             tile=model(str(models/f'{style}-{int(p*8)%8}.png')).resize(tile.size,Image.Resampling.LANCZOS)
         elif shape=='sphere': d.ellipse((1,1,n,n),fill=color)
         elif shape=='cube': d.rectangle((2,2,n,n),fill=color,outline=fg)
@@ -102,7 +105,8 @@ def draw(canvas,scene,style,profile,progress,model,models,font):
         if opacity<1: tile.putalpha(tile.getchannel('A').point(lambda v: round(v*opacity)))
         offset=(round(x*width-tile.width/2),round(y*height-tile.height/2))
         if style=='paper_cutout':
-            shadow=Image.new('RGBA',tile.size,'#b9a987');shadow.putalpha(tile.getchannel('A'))
+            from PIL import ImageFilter
+            shadow=Image.new('RGBA',tile.size,'#a79878');shadow.putalpha(tile.getchannel('A').filter(ImageFilter.GaussianBlur(max(1,scale*1.3))).point(lambda a:a*0.68))
             layer.alpha_composite(shadow,(offset[0]+2,offset[1]+3))
         layer.alpha_composite(tile,offset)
     zoom=1+.07*({'fixed':0,'push_in':p,'pull_back':1-p}[scene.get('camera','fixed')])

@@ -11,6 +11,7 @@ def main():
     serve=sub.add_parser('serve')
     serve.add_argument('--port',type=int,default=8765)
     for name in ('resume','worker'): sub.add_parser(name).add_argument('id')
+    redo=sub.add_parser('regenerate');redo.add_argument('id');redo.add_argument('scene',type=int)
     gen=sub.add_parser('generate')
     g=gen.add_mutually_exclusive_group()
     g.add_argument('--auto',action='store_true')
@@ -36,7 +37,7 @@ def main():
         d=folder(a.id)
         if a.cmd=='resume': (d/'cancel').unlink(missing_ok=True)
     print(d,flush=True)
-    work(d)
+    work(d,a.scene if a.cmd=='regenerate' else None)
     print(read(d/'state.json'),flush=True)
 
 if __name__=='__main__': main()

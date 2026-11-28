@@ -67,3 +67,20 @@ The optional custom scene DSL supports normalized object placement, bounded shap
 ## Download generated samples
 
 [Download the verified sample archive](https://github.com/Manas236/Animation/actions/runs/46164389596/artifacts/15271330556). Includes the narrated full-resolution ice episode, four style previews, five evaluation episodes, one seeded Auto episode, source and per-job validation evidence. GitHub may require sign-in. After the artifact expires, run the Render delivery samples workflow manually to create a fresh archive.
+
+## Native 3D and local narration
+
+Choose **Balanced native 3D** in Production settings or pass `--profile balanced` to generate. Quality uses additional Cycles samples. Fast remains the lightweight default. Each native beat renders an animated physical set; captions are composited onto the final portrait frames. Native frames use 8 poses/s for clay and paper and 15 for other styles within the 30 fps MP4. CPU is the default. Advanced users can set STUDIO_BLENDER_DEVICE to OPTIX, CUDA, HIP, METAL or ONEAPI. See the actual backend and render result in the scene log. No RTX measurements are available.
+
+Install the optional offline neural voice into your current environment:
+
+```bash
+python -m pip install piper-tts==1.8.0
+python -m scripts.install_voice ~/studio-voices
+export PIPER_MODEL=~/studio-voices/ljspeech.onnx
+python -m engine generate --topic orbit --preview --music
+```
+
+On PowerShell use `python -m scripts.install_voice "$env:USERPROFILE/studio-voices"` and `$env:PIPER_MODEL="$env:USERPROFILE/studio-voices/ljspeech.onnx"`. PIPER_BIN can point to the installed piper executable. A configured model must have its adjacent .onnx.json file. With no model configured Flite remains available; FLITE_VOICE can select slt, rms, awb, kal or kal16. Neural voice startup and approximately 109 MiB of weights increase local requirements. Piper is a separate GPL-3.0 executable. The LJSpeech voice card identifies public-domain training data. The downloader verifies both voice files by SHA-256. See [voice terms and provenance](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD).
+
+For a completed job, `python -m engine regenerate JOB_ID 3` redraws the third scene, validates existing checkpoints and composes another verified MP4. Existing output stays playable until replacement succeeds. Open director-review.json, native-N.json, framing-N.json, timeline.json, quality.json and the per-scene logs for evidence. Frame checks cover actor centres at three poses, so partial occlusion or an unhelpful angle can still require review.

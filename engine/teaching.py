@@ -49,7 +49,8 @@ def represent(rule,asset):
     else:
         objs.append(obj('cargo',.26,.48,.045))
         acts=[dict(target='cargo',type='follow_path',path=[[.26,.48],[.5,.28],[.74,.48]])]
-    return check(dict(objects=objs,actions=acts)),[left,right]
+    camera='push_in' if op in ('contact','assembly','rotation') else 'pull_back' if op in ('branch','separation') else 'fixed'
+    return check(dict(objects=objs,actions=acts,camera=camera)),[left,right]
 
 def teach(b,context):
     rule=relation(b['text'])

@@ -68,12 +68,20 @@ def frame(beat,style,progress,models,w):
         p=(phase+p)/max(1,min(count,3))
     if kind=='flow' and beat.get('reverse',False):
         p=1-p
+    # Give motion a physical reference: a cut-paper shelf or a fine coordinate field.
+    if style=='paper_cutout':
+        d.polygon([box((24,340)),box((336,322)),box((336,400)),box((24,400))],fill='#eee0bf')
+        d.line(box((27,343,332,325)),fill='#d2c29e',width=max(1,round(s)))
+    elif style=='flat_2d':
+        for xx in range(48,328,24):
+            for yy in range(222,354,24):
+                d.ellipse(box((xx,yy,xx+1.4,yy+1.4)),fill='#c4cbe0')
     a,b=beat['labels']
     txt(44,189,a,14)
     txt(315,367,b,14,anchor='ra')
     if kind=='custom':
         from .scene_dsl import draw
-        draw(im,beat['scene'],style,STYLES[style],p,model,models,font)
+        draw(im,beat['scene'],style,STYLES[style],p,model,models,font,beat.get('teaching',{}).get('asset'))
     elif kind=='flow':
         for x in (68,180,292):
             d.rounded_rectangle(box((x-20,263,x+20,310)),radius=round(6*s),outline=fg,width=round(2*s))

@@ -66,8 +66,9 @@ def timing(d,beats,r):
     weights=[]
     for i,b in enumerate(beats):
         if r['voice']:
-            (d/'speech.txt').write_text(b['text'],encoding='utf8')
-            ff(['-f','lavfi','-i','flite=textfile=speech.txt:voice=slt','-ar','24000',f'{i}.wav'],d)
+            from .sound import synthesize
+            voice_name=synthesize(b['text'],d,i,ff)
+            dump(d/'voice.json',dict(voice=voice_name,timing='measured utterances'))
             with wave.open(str(d/f'{i}.wav')) as wav: weights.append(wav.getnframes()/wav.getframerate())
         else: weights.append(max(2,len(b['text'].split())/2.9))
     total=r['duration']*30
@@ -87,9 +88,14 @@ def public_state(d):
         with file_lock(d/'lock'): return dict(state,stage='interrupted',error='Worker stopped. Resume to use verified scene checkpoints.')
     except (BlockingIOError,PermissionError): return state
 
-def work(d):
+def work(d,redo=None):
     with file_lock(d/'lock'):
-        if (d/'state.json').exists() and read(d/'state.json')['stage']=='ready' and (d/'video.mp4').exists(): return
+        if redo is not None:
+            story=read(d/'storyboard.json')
+            if not 1<=redo<=len(story['beats']):raise ValueError('Scene number outside this storyboard')
+            (d/f'scene{redo-1}.json').unlink(missing_ok=True)
+            (d/'cancel').unlink(missing_ok=True)
+        if redo is None and (d/'state.json').exists() and read(d/'state.json')['stage']=='ready' and (d/'video.mp4').exists(): return
         try:
             status(d,'queued')
             with capacity(ROOT,lambda:(d/'cancel').exists()): produce(d)
@@ -111,6 +117,8 @@ def produce(d):
             from .providers import generate
             story=generate(r)
         dump(d/'storyboard.json',story)
+    from .review import review
+    dump(d/'director-review.json',review(story))
     beats=story['beats']
     (d/'script.txt').write_text(r['value'] if r['mode']=='script' else ' '.join(b['text'] for b in beats),encoding='utf8')
     dump(d/'sources.json',dict(source=story['source'],review=story['evidence'],claims=[dict(id=f'c{i+1}',claim=b['text'],source=story['source']) for i,b in enumerate(beats)]))
@@ -123,7 +131,7 @@ def produce(d):
     assets=list(MODELS.glob(r['style']+'-*.png'))
     dump(d/'assets.json',[dict(path=p.name,creator='Procedural engine/model.py',sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in assets])
     manifest=read(d/'assets.json')
-    for module in ('draw.py','extensions.py','scene_dsl.py'):
+    for module in ('draw.py','extensions.py','scene_dsl.py','props.json','native_blender.py','stage.py'):
         source=Path(__file__).with_name(module)
         manifest.append(dict(path='engine/'+module,creator='Studio procedural illustrations',licence='Repository source',sha256=hashlib.sha256(source.read_bytes()).hexdigest()))
     from .draw import font
@@ -148,12 +156,13 @@ def produce(d):
                     run([sys.executable,'-m','engine.render_scene',d,i,tmp.name],timeout=1800)
                     qc(tmp,n,w,False)
                     break
-                except subprocess.SubprocessError:
+                except (subprocess.SubprocessError,ValueError) as error:
+                    status(d,'scene_retry' if not attempt else 'scene_error',scene=i+1,attempt=attempt+1,error=str(error)[:300])
                     if attempt: raise
             tmp.replace(clip)
             dump(stamp,digest)
         if r['voice']:
-            ff(['-i',f'{i}.wav','-af',f'atempo={speed},apad','-t',str(n/30),'-ar','24000',f'a{i}.wav'],d)
+            ff(['-i',f'{i}.wav','-af',f'atempo={speed},loudnorm=I=-18:TP=-2:LRA=7,aresample=24000,apad,atrim=end_sample={n*800}','-ar','24000',f'a{i}.wav'],d)
     check_cancel(d)
     status(d,'composing')
     args=['-f','concat','-safe','1','-i','videos.txt']
@@ -162,8 +171,10 @@ def produce(d):
         (d/'voices.txt').write_text(''.join(f"file a{i}.wav\n" for i in range(len(beats))))
         args+=['-f','concat','-safe','1','-i','voices.txt']
     if r['music']:
-        args+=['-f','lavfi','-i','aevalsrc=0.012*sin(2*PI*196*t)+0.008*sin(2*PI*246.94*t):s=24000']
-        if r['voice']: args+=['-filter_complex','[1:a][2:a]amix=inputs=2:duration=first:normalize=0[a]','-map','0:v','-map','[a]']
+        from .sound import score
+        score(d/'score.wav',beats,frames,r['voice'])
+        args+=['-i','score.wav']
+        if r['voice']: args+=['-filter_complex','[1:a]asplit[v][key];[2:a][key]sidechaincompress=threshold=0.015:ratio=6:attack=15:release=250[bed];[v][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.88,apad[a]','-map','0:v','-map','[a]']
     ff([*args,'-c:v','copy','-c:a','aac','-t',str(r['duration']),'-movflags','+faststart','final.tmp.mp4'],d)
     status(d,'validating')
     dump(d/'ffprobe.json',qc(d/'final.tmp.mp4',sum(frames),w,r['voice'] or r['music']))

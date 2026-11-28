@@ -5,20 +5,21 @@ import tempfile
 from PIL import Image,ImageDraw
 from .draw import lines,font,STYLES
 from .doctor import run
+from .inspection import check_stage
 from .stage import compile_stage
 
 def render(d,path,beat,r,n,w,index):
     style=r['style']
     fps=8 if style in ('paper_cutout','clay_stopmotion') else 15
     poses=max(2,math.ceil(n*fps/30))
-    stage=compile_stage(beat)
+    stage=check_stage(compile_stage(beat))
     height=w*16//9
     stage_h=(height*59//100)//2*2
     with tempfile.TemporaryDirectory(dir=d) as td:
         tmp=Path(td)
-        cfg=dict(**stage,profile=r['profile'],style=style,width=w,height=stage_h,poses=poses,prefix=str(tmp/'pose-'))
+        cfg=dict(**stage,profile=r['profile'],style=style,width=w,height=stage_h,poses=poses,prefix=str(tmp/'pose-'),framing_report=str(d/f'framing-{index}.json'))
         manifest=d/f'native-{index}.json'
-        manifest.write_text(json.dumps({k:v for k,v in cfg.items() if k!='prefix'},indent=2))
+        manifest.write_text(json.dumps({k:v for k,v in cfg.items() if k not in ('prefix','framing_report')},indent=2))
         config=tmp/'config.json';config.write_text(json.dumps(cfg))
         with (d/f'blender-{index}.log').open('w') as log:
             run(['blender','-b','-t','4','--python-exit-code','1','-P',Path(__file__).with_name('native_blender.py'),'--',config],stdout=log,stderr=log,timeout=1500)
@@ -28,6 +29,7 @@ def render(d,path,beat,r,n,w,index):
         def block(text,y,size):
             for i,line in enumerate(lines(text,size,304)):
                 draw.text((round(28*s),round((y+i*size*1.25)*s)),line,font=font(round(size*s)),fill=fg)
-        block(beat['title'],24,22);block(beat['text'],467,17)
+        title=beat['title']; title_size=22 if len(lines(title,22,304))<=2 else 17
+        block(title,15,title_size);block(beat['text'],467,17)
         layout.save(tmp/'layout.png')
-        run(['ffmpeg','-loglevel','error','-y','-loop','1','-framerate','30','-i',tmp/'layout.png','-framerate',str(fps),'-start_number','1','-i',tmp/'pose-%04d.jpg','-filter_complex',f'[1:v]scale=in_range=full:out_range=tv,format=yuv420p,fps=30[v];[0:v][v]overlay=0:{round(83*s)}','-frames:v',str(n),'-c:v','libx264','-threads','2','-pix_fmt','yuv420p','-color_range','tv',path])
+        run(['ffmpeg','-loglevel','error','-y','-loop','1','-framerate','30','-i',tmp/'layout.png','-framerate',str(fps),'-start_number','1','-i',tmp/'pose-%04d.jpg','-filter_complex',f'[1:v]scale=in_range=full:out_range=tv,hqdn3d=4:3:0:0,format=yuv420p,fps=30[v];[0:v][v]overlay=0:{round(83*s)}','-frames:v',str(n),'-c:v','libx264','-threads','2','-pix_fmt','yuv420p','-color_range','tv',path])

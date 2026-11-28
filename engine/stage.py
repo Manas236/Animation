@@ -81,4 +81,13 @@ def compile_stage(b):
         actors.append(actor('traveller','sphere',[-2,0,.8],[.28]*3,'accent',[dict(t=1,at=[2,0,.8])]))
         shot='tracking'
     else: raise ValueError('No native representation for '+action)
-    return dict(version=2,shot=shot,actors=actors,stage='plinth',lighting='softbox',camera='orthographic' if shot=='overhead' else 'perspective')
+    if any(a['asset']=='water' for a in actors):
+        # Side-view water column. Its visible front wall ends below the ice;
+        # the back surface establishes the fill level without hiding the subject.
+        water=next(a for a in actors if a['asset']=='water')
+        ice=next((a for a in actors if a['asset']=='ice'),None)
+        if ice:
+            water.update(at=[0,.48,.70],size=[.90,.75,.90])
+            ice.update(at=[0,-.63,.48],size=[.49,.42,.48],poses=[dict(t=.65,at=[0,-.63,1.37]),dict(t=.82,at=[0,-.63,1.30]),dict(t=1,at=[0,-.63,1.33])])
+        shot='close'
+    return dict(version=2,shot=shot,actors=actors,stage='plinth',lighting='softbox' if shot in ('macro','close','detail') else 'daylight',camera='orthographic' if shot=='overhead' else 'perspective')
