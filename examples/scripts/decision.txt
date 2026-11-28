@@ -1,0 +1,1 @@
+A binary decision tree begins with one question. Each answer sends the search down a different branch. A second question splits each remaining possibility into two groups. Following one path rules out the alternatives on the other paths. Three levels of binary questions can distinguish eight possible outcomes. The final answer depends on every choice along the path.
