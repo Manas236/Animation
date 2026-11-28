@@ -1,0 +1,1 @@
+A cell lineage traces the descendants of a starting cell. Imagine that each division produces two surviving daughter cells. The first division creates a single fork in the family tree. If both daughters divide, four descendants occupy the next generation. One more round of division can bring that count to eight. Each path through the branches traces one line of descent.

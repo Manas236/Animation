@@ -71,7 +71,10 @@ def frame(beat,style,progress,models,w):
     a,b=beat['labels']
     txt(44,189,a,14)
     txt(315,367,b,14,anchor='ra')
-    if kind=='flow':
+    if kind=='custom':
+        from .scene_dsl import draw
+        draw(im,beat['scene'],style,STYLES[style],p,model,models,font)
+    elif kind=='flow':
         for x in (68,180,292):
             d.rounded_rectangle(box((x-20,263,x+20,310)),radius=round(6*s),outline=fg,width=round(2*s))
         d.line(box((68,286,292,286)),fill=fg,width=round(2*s))
