@@ -1,0 +1,45 @@
+name: Render delivery samples
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/render-samples.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CPU render tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg fonts-dejavu-core python3-pil
+          /usr/bin/python3 -m unittest discover -s tests
+      - name: Generate samples
+        run: |
+          /usr/bin/python3 -m engine doctor
+          /usr/bin/python3 -m engine.styles_demo
+          /usr/bin/python3 -m engine generate --topic ice --style clay_stopmotion --duration 35
+          /usr/bin/python3 -m scripts.frozen_suite
+          /usr/bin/python3 -m engine generate --auto --seed 1 --preview
+      - name: Package source, videos and evidence
+        run: |
+          mkdir -p delivery
+          git archive --format=zip --output=delivery/source.zip HEAD
+          cp outputs/style-*.mp4 outputs/styles.jpg delivery/
+          for job in outputs/*/video.mp4; do
+            dir=$(dirname "$job")
+            target="delivery/$(basename "$dir")"
+            mkdir -p "$target"
+            cp "$job" "$dir"/{request,storyboard,ffprobe,quality,timeline,assets}.json "$dir"/{sheet.jpg,script.txt} "$target/"
+          done
+          cd delivery
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS
+          mv ../SHA256SUMS .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: animation-studio-samples
+          path: delivery/
+          if-no-files-found: error
