@@ -7,3 +7,9 @@ Source verification: https://www.blender.org/about/license/ (GPL Blender), https
 Balanced and Quality render geometry, poses, lights and a camera in Blender Cycles CPU. Fast retains the pass-one compositor. Each native scene writes its versioned manifest and Blender log.
 
 Pass 2 directs local and cloud models with a bounded six-beat intent schema. The compiler selects reviewed mesh/graphic operations and records each goal and claim. Unsupported relations are rejected. Per-voice selection stays local: a configured Piper model is preferred and Flite is the zero-install option. Each spoken beat is resampled and padded to an exact frame-derived sample count. Music-side sidechain compression follows the actual narration waveform. CPU remains the measured native configuration; explicitly selected Blender GPU backends are used only when Cycles enumerates a matching device and a production render succeeds.
+
+## 22 December 2026 · Direct motivation
+
+Keep the existing illustrated characters and narrator. Lead with a direct exercise prompt and let physical actions carry the edit. The default cartoon example has no dialogue or plot. The two story examples remain available for testing different voices.
+
+Authors supply the words and shots in editable JSON. Local Kokoro, Skia, synthesized sound and FFmpeg handle the rest. Measure the voice takes before animating so script edits change the timing automatically. Keep weights, generated media and third-party fonts outside the repository. The dashboard exports files locally. It does not publish them.

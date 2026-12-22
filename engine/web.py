@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 from urllib.parse import urlsplit
-from .jobs import ROOT,create,folder,read,launch,public_state
+from .jobs import ROOT,create,create_episode,folder,read,launch,public_state
 
 class Dashboard(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
@@ -25,9 +25,17 @@ class Dashboard(BaseHTTPRequestHandler):
         parts=urlsplit(self.path).path.strip('/').split('/')
         if post:
             size=int(self.headers.get('Content-Length','0'))
-            if not 0<=size<=16384: return self.reply({'error':'Request too large'},413)
+            if not 0<=size<=(131072 if parts==['episodes'] else 16384): return self.reply({'error':'Request too large'},413)
             data=json.loads(self.rfile.read(size) or b'{}')
         if parts==[''] and not post: return self.file(Path(__file__).with_name('dashboard.html'),'text/html; charset=utf-8')
+        if parts==['episodes']:
+            if post:
+                if not isinstance(data,dict): return self.reply({'error':'Invalid episode'},400)
+                d=create_episode(**data)
+                launch(d)
+                return self.reply({'id':d.name},201)
+            examples=Path(__file__).resolve().parent.parent/'episodes'
+            return self.reply([read(examples/file) for file in ('next-fifteen.json','brass-bell.json','quiet-bet.json')])
         if parts==['jobs']:
             if post:
                 d=create(**data)

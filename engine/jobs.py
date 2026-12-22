@@ -47,6 +47,16 @@ def create(mode='auto',value='',style='clay_stopmotion',duration=35,voice=True,p
     status(d,'queued')
     return d
 
+def create_episode(episode,preview=False):
+    from series.story import validate
+    if type(preview)!=bool: raise ValueError('Invalid preview flag')
+    validate(episode)
+    d=folder(uuid.uuid4().hex)
+    d.mkdir(parents=True)
+    dump(d/'request.json',dict(mode='episode',episode=episode,preview=preview,created=time.time()))
+    status(d,'queued')
+    return d
+
 def probe(path):
     return json.loads(run(['ffprobe','-v','error','-show_format','-show_streams','-of','json',path],capture_output=True).stdout)
 
@@ -85,12 +95,16 @@ def public_state(d):
     state=read(d/'state.json')
     if state['stage'] in ('ready','failed','cancelled') or time.time()-state['updated']<5: return state
     try:
-        with file_lock(d/'lock'): return dict(state,stage='interrupted',error='Worker stopped. Resume to use verified scene checkpoints.')
+        with file_lock(d/'lock'):
+            episode=read(d/'request.json').get('mode')=='episode'
+            hint='Resume to restart the cartoon.' if episode else 'Resume to use verified scene checkpoints.'
+            return dict(state,stage='interrupted',error='Worker stopped. '+hint)
     except (BlockingIOError,PermissionError): return state
 
 def work(d,redo=None):
     with file_lock(d/'lock'):
         if redo is not None:
+            if read(d/'request.json').get('mode')=='episode': raise ValueError('Edit the episode JSON and render a new job.')
             story=read(d/'storyboard.json')
             if not 1<=redo<=len(story['beats']):raise ValueError('Scene number outside this storyboard')
             (d/f'scene{redo-1}.json').unlink(missing_ok=True)
@@ -107,6 +121,14 @@ def work(d,redo=None):
 def produce(d):
     r=read(d/'request.json')
     check_cancel(d)
+    if r['mode']=='episode':
+        from series.render import produce as animate
+        def progress(stage,index=None):
+            check_cancel(d)
+            status(d,stage,scene=None if index is None else index+1,total=len(r['episode']['scenes']))
+        animate(d,r['episode'],r['preview'],progress)
+        status(d,'ready',elapsed=time.time()-r['created'])
+        return
     status(d,'planning')
     if (d/'storyboard.json').exists(): story=read(d/'storyboard.json')
     else:

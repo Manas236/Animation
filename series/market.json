@@ -1,0 +1,16 @@
+[
+ ["run","This guy moved thirty crates.",0.15],
+ ["idle","His friend moved zero.",0.22],
+ ["question","So how did his friend end up earning more?",0.20],
+ ["deal","At the market, each crate you delivered earned you one gold coin.",0.10],
+ ["sprint","Ravi grabbed a box and ran.",0.08],
+ ["chair","Nico? He started tearing apart a perfectly good chair.",0.32],
+ ["lead","By noon, Ravi was thirty coins ahead.",0.12],
+ ["hear","Then he heard this.",0.86],
+ ["pass","Nico rolled past with ten crates in a single trip.",0.12],
+ ["tie","By sunset, they were tied.",0.23],
+ ["pay","The next morning, Ravi handed Nico two coins.",0.15],
+ ["why","What for?",0.28],
+ ["rent","To rent the cart.",0.24],
+ ["rest","And just like that, Nico was getting paid to sit down.",0.7]
+]

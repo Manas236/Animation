@@ -51,3 +51,11 @@ GitHub Actions run [46164389596](https://github.com/Manas236/Animation/actions/r
 [Verified sample package](https://github.com/Manas236/Animation/actions/runs/46164389596/artifacts/15271330556), 2,564,794 bytes. Archive SHA-256: f41c1c7e1d73ab1b32b654850b216580c338284a83766ee7b599caf95f9dfae7. GitHub reports expiration on 26 February 2027.
 
 Pass 2 baseline 386027a. Fresh fast narrated ice preview took 18.47 s. Initial native preview completed at 360×640 and 35 s. Review exposed noise on the tabletop and a slab-like water surface. Added spatial filtering, water volume and edge walls. An initial voiced mix ended 0.27 s early; explicit resampling, sample trimming and final padding address that defect. A real Piper LJSpeech High orbit/music run completed at 40 s. Piper 1.8.0 synthesized the WAVs on CPU, each timed separately.
+
+## 22 December 2026 · Cartoon Shorts on Linux CPU
+
+Keep the Next Fifteen used 13 shots and one Kokoro voice. The production file decoded successfully with 718 H.264 frames at 30 fps, 1080 × 1920, 48 kHz AAC and duration 23.93 seconds. Audio peaked at −2.1 dBFS. The checks found no black intervals, holds over two seconds or silence over 1.5 seconds. Reviewed audio and sampled frames throughout the cut.
+
+On this host, a prepared episode took 67.16 seconds from voice synthesis through quality checks. Voice took 11.95 seconds, animation and encoding 46.93 seconds, mixing and checks 8.28 seconds. This single observation excludes installation, writing, artwork and human review. Windows performance is unmeasured.
+
+The 27-test suite includes a motion check for every registered shot with cartoon dependencies installed. The two-input CLI preview batch completed Keep the Next Fifteen and The Quiet Bet in separate job directories. Chromium exercised the dashboard, invalid data, JSON import and export, a real worker and a downloaded 249-frame preview. To repeat the browser check, install Playwright and Chromium, set KOKORO_DIR and a fresh STUDIO_OUTPUT, then run `python -m tests.episode_browser`.

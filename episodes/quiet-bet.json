@@ -1,0 +1,15 @@
+{
+  "title": "The Quiet Bet",
+  "cast": {
+    "narrator": ["am_michael", 1.09],
+    "ravi": ["am_puck", 1.01],
+    "nico": ["am_fenrir", 1.03]
+  },
+  "scenes": [
+    {"shot":"solo","place":"market","actor":"ravi","mood":"smug","prop":"coin","speaker":"ravi","line":"One gold coin|says you can't|stay quiet for|*ten seconds.*","sound":"coin","move":"in","pause":0.33},
+    {"shot":"pair","place":"market","left":"ravi","right":"nico","mood":"smug","other":"curious","prop":"coin","line":"","move":"out","pause":1.15},
+    {"shot":"solo","place":"market","actor":"nico","mood":"happy","speaker":"nico","line":"When do we|start?","move":"in","pause":0.35},
+    {"shot":"solo","place":"market","actor":"ravi","mood":"relief","prop":"coin","speaker":"ravi","line":"Thanks, Nico.","sound":"coin","move":"punch","pause":0.2},
+    {"shot":"solo","place":"market","actor":"nico","mood":"shock","move":"punch","sound":"swish","line":"","pause":1.17}
+  ]
+}

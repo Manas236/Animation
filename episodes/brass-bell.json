@@ -1,0 +1,30 @@
+{
+  "title": "The Little Brass Bell",
+  "cast": {
+    "narrator": ["am_michael", 1.08],
+    "ravi": ["am_puck", 1.02],
+    "nico": ["am_fenrir", 1.13],
+    "mum": ["af_heart", 0.92]
+  },
+  "scenes": [
+    {"shot":"bell","place":"market","line":"This little bell|rang every time|somebody *lied.*","sound":"chime","pause":0.47,"move":"in"},
+    {"shot":"pair","place":"market","left":"ravi","right":"nico","mood":"angry","other":"smug","prop":"jar","line":"Ravi knew|exactly who|to try it on.","sound":"swish","move":"out"},
+    {"shot":"solo","place":"market","actor":"ravi","mood":"angry","prop":"jar","speaker":"ravi","line":"Nico.|Did you eat|my *cookies?*","move":"in"},
+    {"shot":"solo","place":"market","actor":"nico","mood":"smug","prop":"crumbs","speaker":"nico","line":"Me?|*No!*","sound":"ding","pause":0.74,"move":"punch"},
+    {"shot":"solo","place":"market","actor":"nico","mood":"worry","prop":"crumbs","speaker":"nico","line":"Okay,|maybe *one.*","sound":"double","pause":0.86,"move":"punch"},
+    {"shot":"pair","place":"market","left":"ravi","right":"nico","mood":"angry","other":"tired","prop":"cookies","speaker":"nico","line":"Can you|turn that thing|*off?*","pause":0.56,"move":"out","sound":"drop"},
+    {"shot":"window","place":"home","line":"That night,|Mum came home|from work|with a single|bread roll.","sound":"rain","move":"in","pause":0.16},
+    {"shot":"serve","place":"home","line":"She put it|on Ravi's plate.","sound":"plate","move":"out","pause":0.35},
+    {"shot":"table","place":"home","left":"ravi","right":"mum","mood":"curious","other":"gentle","speaker":"ravi","line":"Where's yours,|Mum?","move":"in","pause":0.32},
+    {"shot":"solo","place":"home","actor":"mum","mood":"gentle","speaker":"mum","line":"Oh, I ate|at work,|sweetheart.","move":"in","sound":"ding","pause":1.04},
+    {"shot":"bell","place":"home","line":"","pause":0.74,"move":"in","sound":"resonate"},
+    {"shot":"solo","place":"home","actor":"mum","mood":"sad","speaker":"mum","line":"I'm not|even hungry.","sound":"ding","move":"out","pause":1.12},
+    {"shot":"solo","place":"home","actor":"ravi","mood":"sad","line":"For once,|Ravi wished|the stupid bell|would *shut up.*","move":"in","pause":0.43},
+    {"shot":"split","place":"home","line":"He broke|the roll|in two.","sound":"tear","pause":0.55,"move":"in"},
+    {"shot":"table","place":"home","left":"ravi","right":"mum","mood":"sad","other":"sad","prop":"share","line":"And slid|half of it|over to her.","sound":"slide","move":"out","pause":0.35},
+    {"shot":"solo","place":"home","actor":"ravi","mood":"gentle","speaker":"ravi","line":"Here, Mum.","move":"in","pause":0.53},
+    {"shot":"solo","place":"home","actor":"ravi","mood":"brave","speaker":"ravi","line":"I'm *full.*","move":"punch","pause":0.33},
+    {"shot":"bell","place":"home","line":"","sound":"last","pause":1.65,"move":"in"},
+    {"shot":"table","place":"home","left":"ravi","right":"mum","mood":"gentle","other":"brave","prop":"touch","line":"","pause":3.55,"move":"out","sound":"resolve"}
+  ]
+}

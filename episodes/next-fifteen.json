@@ -1,0 +1,19 @@
+{
+  "title": "Keep the Next Fifteen",
+  "cast": {"narrator":["am_michael",1.06]},
+  "scenes": [
+    {"place":"gym","shot":"feed","actor":"ravi","line":"Your phone|never asks you|for *an hour.*","sound":"tap","move":"out","pause":0.16},
+    {"place":"gym","shot":"watch","line":"It asks for|*fifteen seconds.*","sound":"tick","move":"in","pause":0.18},
+    {"place":"gym","shot":"swipe","actor":"nico","line":"Then another|*fifteen.*","sound":"swish","move":"punch","pause":0.31},
+    {"place":"gym","shot":"rush","line":"And somehow,|there's the hour","sound":"wind","move":"in","pause":0.02},
+    {"place":"gym","shot":"focus","actor":"ravi","mood":"tired","line":"you didn't have|for *the gym.*","sound":"stop","move":"in","pause":0.57},
+    {"place":"gym","shot":"power","actor":"ravi","mood":"smug","line":"*Steal that trick.*","sound":"slam","move":"punch","pause":0.37},
+    {"place":"gym","shot":"rack","actor":"ravi","mood":"angry","line":"Stop asking|yourself for|a *whole workout.*","move":"out","sound":"metal","pause":0.12},
+    {"place":"gym","shot":"shoe","line":"Just put|your shoes on.","sound":"plant","move":"in","pause":0.20},
+    {"place":"gym","shot":"rope","actor":"ravi","mood":"happy","line":"Then warm up.","sound":"skip","move":"out","pause":0.25},
+    {"place":"gym","shot":"lift","actor":"ravi","mood":"angry","line":"Then do|*one set.*","sound":"steel","move":"in","pause":0.42},
+    {"place":"gym","shot":"sprint","actor":"ravi","mood":"angry","line":"You already know|how to turn|fifteen seconds","sound":"steps","move":"in","pause":0.02},
+    {"place":"gym","shot":"press","actor":"ravi","mood":"brave","line":"into *an hour.*","sound":"metal","move":"out","pause":0.54},
+    {"place":"gym","shot":"start","line":"Keep the next|*fifteen.*","sound":"go","move":"in","pause":1.08}
+  ]
+}

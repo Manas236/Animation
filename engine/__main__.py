@@ -12,6 +12,10 @@ def main():
     serve.add_argument('--port',type=int,default=8765)
     for name in ('resume','worker'): sub.add_parser(name).add_argument('id')
     redo=sub.add_parser('regenerate');redo.add_argument('id');redo.add_argument('scene',type=int)
+    episode=sub.add_parser('episode', help='Render one or more scripted cartoon episodes')
+    episode.add_argument('scripts',type=Path,nargs='+')
+    episode.add_argument('--preview',action='store_true')
+    episode.add_argument('--check',action='store_true',help='Validate episode files without rendering')
     gen=sub.add_parser('generate')
     g=gen.add_mutually_exclusive_group()
     g.add_argument('--auto',action='store_true')
@@ -30,6 +34,18 @@ def main():
         from .web import serve
         return serve(a.port)
     if a.cmd=='doctor': return doctor()
+    if a.cmd=='episode':
+        from series.story import read as load_episode
+        from .jobs import create_episode
+        batch=[load_episode(path) for path in a.scripts]
+        for spec in batch:
+            print(spec['title'],len(spec['scenes']),'shots',flush=True)
+            if a.check: continue
+            d=create_episode(spec,a.preview)
+            print(d,flush=True)
+            work(d)
+            print(read(d/'state.json'),flush=True)
+        return
     if a.cmd=='generate':
         mode='script' if a.script else 'topic' if a.topic else 'auto'
         d=create(mode,a.script.read_text(encoding='utf8') if a.script else a.topic or '',a.style,a.duration,not a.no_voice,a.preview,a.music,a.provider,a.seed,a.profile)

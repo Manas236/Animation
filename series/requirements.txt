@@ -1,0 +1,6 @@
+-r ../requirements.txt
+kokoro-onnx==0.6.1
+numpy==2.3.5
+onnxruntime==1.32.0
+scipy==1.17.0
+skia-python==144.1

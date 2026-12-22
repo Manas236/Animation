@@ -34,3 +34,7 @@ M7 registered eight original compound props with CC0 part descriptions alongside
 M8 validated model output now receives a structural relationship review and bounded local repair. M9 shares native prop geometry with a 2D projection, adds cut-paper depth, map marks, water geometry, shot-dependent camera and lighting. M10 exercised Piper 1.8.0 with external LJSpeech high weights and retained Flite; added event tones, sidechain ducking and normalization. M11 includes per-scene regeneration and native camera/transform reports. GPU, external credentials and subjective voice preference are separate verification items.
 
 Local AI verification: actual CPU Ollama GGUF (Qwen family, Q4_K_M, 1.1 GB) generated and compiled six structured beats about rerouting a parcel around a closed bridge. Full 35 s paper-cutout MP4 passed QC in job 4111e7651a254f948748f6ef59075010. No paid calls. A fresh CPU API run, Chromium UI run and worker-death/cache run all passed after the audio-length fix. Eighteen unit tests passed. Freeze the engine at this unit before selecting the M12 cases.
+
+## 22 December 2026 · Cartoon Shorts
+
+Added an offline cartoon renderer, three editable examples and a separate reproduction path for The Crate Race. The Cartoon series panel opens with Keep the Next Fifteen. Its 13 gym shots use a single narrator, a phone timer, exercise animation, percussion and synchronized effects. The four educational styles remain available. See the [shot guide](series/README.md) and [render evidence](QA_REPORT.md).

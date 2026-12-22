@@ -1,5 +1,51 @@
 # Animated Education Studio
 
+## Cartoon series and motivational Shorts
+
+The **Cartoon series** panel opens with [Keep the Next Fifteen](episodes/next-fifteen.json), a short gym montage with direct narration. [The Little Brass Bell](episodes/brass-bell.json) demonstrates dialogue and silent reaction shots. [The Quiet Bet](episodes/quiet-bet.json) is an eight-second test.
+
+The cartoon renderer uses a local Kokoro model, Skia and FFmpeg. It requires no paid service, cloud key, Blender or GPU. The older educational modes below still use their original dependencies. Hardware, storage and electricity are your own. After setup, the cartoon path makes no network requests. It never posts a video.
+
+### Windows setup
+
+Use 64-bit Python 3.12 and add FFmpeg and ffprobe with libx264 and AAC to PATH. In PowerShell at the repository root, run the following once.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r series/requirements.txt
+.\.venv\Scripts\python.exe -m scripts.install_kokoro "$HOME/studio-voices"
+```
+
+For each session, start the local dashboard with these commands.
+
+```powershell
+$env:KOKORO_DIR = "$HOME/studio-voices"
+.\.venv\Scripts\python.exe -m engine serve
+```
+
+Open http://127.0.0.1:8765 and scroll to **Cartoon series**. Pick a template or open an episode JSON file. Edit the shot list and save your changes with **Save episode JSON** before switching templates. Click **Render cartoon** to check a preview. Clear the preview checkbox and render again for 1080 × 1920. Each job has its own directory. Download the MP4 from Render jobs.
+
+### Linux and batch rendering
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r series/requirements.txt
+export KOKORO_DIR="$HOME/studio-voices"
+python -m scripts.install_kokoro "$KOKORO_DIR"
+python -m engine episode --check episodes/next-fifteen.json
+python -m engine episode --preview episodes/quiet-bet.json episodes/next-fifteen.json
+python -m engine episode episodes/next-fifteen.json
+```
+
+The installer checks file sizes and SHA-256 for the two [Kokoro release files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) before use. Keep the model directory outside Git. Check the [model card](https://huggingface.co/hexgrad/Kokoro-82M) and installed font terms for your use. Set MARKET_FONT to a local bold TrueType font to match your preferred captions. The delivered samples used Poppins Bold. The default looks for DejaVu Sans Bold. Setting KOKORO_DIR also opts the education renderer into neural narration. Unset it to use the existing Piper or Flite selection.
+
+A prepared episode defines the words, shot order, character actions and sounds. The renderer synthesizes the takes, measures each line, animates mouth opening from speech volume and approximates phrase timing. It then scores, mixes, encodes and checks the output. Find video.mp4, script.txt, episode.json, cues.json, timings.json, quality.json, ffprobe.json and sheet.jpg in the printed directory. A stopped cartoon job starts again on Resume. Each input in a batch becomes a new job. The first failure stops the batch.
+
+See the [shot guide](series/README.md) to write an episode. This format still needs a writer and a shot list. A new setting or an action outside the library requires drawing code. For older GitHub samples, sign in and open a successful [workflow run](https://github.com/Manas236/Animation/actions/workflows/render-samples.yml) if an artifact link returns 404. Local exports do not depend on Actions.
+
+## Educational modes
+
 Generate an original 30, 35 or 40 second portrait educational MP4 locally. Start chooses a concept from the offline catalogue. Topic selects a supported lesson. Script preserves your wording and plans six to nine animated beats. Download the finished file from the dashboard or use the CLI. No account or GPU is required for the default engine.
 
 ## Install

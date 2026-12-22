@@ -7,6 +7,10 @@ import subprocess
 import wave
 
 def synthesize(text,d,i,flite):
+    directory=os.getenv('KOKORO_DIR')
+    if directory:
+        from .kokoro_voice import speak
+        return speak(text,d/f'{i}.wav',directory,os.getenv('KOKORO_VOICE','am_michael'),float(os.getenv('KOKORO_SPEED','1.1')))
     model=os.getenv('PIPER_MODEL')
     if model:
         path=Path(model).resolve(strict=True)
