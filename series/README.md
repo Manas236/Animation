@@ -57,3 +57,39 @@ python -m series.voice series/market.json outputs/crates "$KOKORO_DIR"
 python -m series.market outputs/crates
 python -m series.score outputs/crates
 ```
+
+## Mumbai housing documentary
+
+This 28.8-second vertical short uses the series vector art helpers, encoder,
+audio mux and quality checks. It runs from the CLI, independently of the
+cartoon dashboard. The two-speaker Hinglish edit, instrumental score and
+effects were made with Sound. Audio recordings are kept outside the repository.
+
+Use Python 3.12, FFmpeg with libx264 and ffprobe. Install Pillow, NumPy and
+skia-python 144.1. Install the bold faces of Oswald and DM Sans for the
+original typography. DejaVu Sans Bold is the fallback.
+
+Run these commands from the repository root. The first command reuses the
+soundtrack from the delivered reel. You can also pass a 28.8-second mixed WAV.
+The output folder should be new or disposable.
+
+```sh
+python -m series.mumbai --audio Mumbai-Mein-Ghar.mp4 --out outputs/mumbai
+python -m unittest discover -s tests -p 'test_mumbai.py'
+```
+
+Add `--preview` for 360×640. The full render produces 864 frames at 30 fps
+in `video.mp4` (1080×1920), plus a contact sheet and JSON quality reports.
+Edit the timed captions and shots in [mumbai.py](mumbai.py).
+[mumbai_mix.py](mumbai_mix.py) records the original edit decisions for
+two 28.8-second takes, a 28.8-second music bed and a 5.8-second effects track.
+It expects stereo 48 kHz PCM16 WAVs in that order, then the output WAV path.
+The cut points only fit the original recordings.
+
+### Figures and scope
+
+- [Knight Frank India, H1 2026, Mumbai residential market, pp. 66–67](https://www.knightfrank.co.in/site-assets/research/india-real-estate--office-and-residential-market-report-h1-2026.pdf#page=66) reports a market average of ₹14,948 per sq ft. Individual neighbourhoods vary. The doormat is a visual analogy for the area equivalent of ₹50,000, about 3.34 sq ft.
+- At that average, 1,000 sq ft works out to ₹1,49,48,000. Dividing by ₹50,000 per month gives 298.96 months, about 24.91 years. The thought experiment holds salary and price constant, saves every rupee and ignores fees, borrowing costs and investment returns. Each lit window stands for one rounded monthly salary.
+- The [World Bank discussion of Mumbai's topography](https://openknowledge.worldbank.org/bitstreams/cdf2f770-2dc2-5fb4-a2c8-c19c29d4258b/download#page=59) gives context for the land constraint. The map and floor plan are illustrative.
+- [MMRDA](https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-1/overview) reports a reduction in journey time from 71 to 21 minutes between Versova and Ghatkopar.
+- [Suri and Cropper, 2026](https://doi.org/10.1016/j.regsciurbeco.2026.104262) used assessed property values from 2011–18. Their estimated 6–8% relative increase compares areas within 1 km of Line 1 with those 1–3 km away after opening. This is specific to that study.

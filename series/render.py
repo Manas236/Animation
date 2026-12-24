@@ -19,6 +19,23 @@ def picture(d, cues, w, tick=lambda i: None):
     h = w * 16 // 9
     bg = sets(w, {cue["scene"]["place"] for cue in cues})
     surface = sk.Surface(w, h)
+
+    def frames():
+        for k, cue in enumerate(cues):
+            tick(k)
+            n = cue["frames"]
+            jaw = envelope(d / f"{k}.wav", n) if cue["voice"] else [0] * n
+            for i in range(n):
+                yield draw(surface, bg, cue, i, jaw[i])
+
+    encode_frames(d, w, frames())
+
+
+def encode_frames(d, w, frames):
+    """Stream a sequence of Skia images to the shared vertical encoder."""
+    import skia as sk
+
+    h = w * 16 // 9
     cmd = [
         "ffmpeg",
         "-v",
@@ -48,17 +65,12 @@ def picture(d, cues, w, tick=lambda i: None):
         str(d / "picture.mp4"),
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
-        for k, cue in enumerate(cues):
-            tick(k)
-            n = cue["frames"]
-            jaw = envelope(d / f"{k}.wav", n) if cue["voice"] else [0] * n
-            for i in range(n):
-                frame = draw(surface, bg, cue, i, jaw[i])
-                proc.stdin.write(
-                    frame.tobytes()
-                    if frame.colorType() == sk.kBGRA_8888_ColorType
-                    else frame.toarray(colorType=sk.kBGRA_8888_ColorType).tobytes()
-                )
+        for frame in frames:
+            proc.stdin.write(
+                frame.tobytes()
+                if frame.colorType() == sk.kBGRA_8888_ColorType
+                else frame.toarray(colorType=sk.kBGRA_8888_ColorType).tobytes()
+            )
         proc.stdin.close()
         if proc.wait():
             raise RuntimeError("Video encoder failed")
@@ -69,6 +81,11 @@ def finish(d, cues, w, tick=lambda *a: None):
 
     tick("composing")
     soundtrack(d, series=True)
+    mux_and_check(d, sum(c["frames"] for c in cues), w, tick)
+
+
+def mux_and_check(d, n, w, tick=lambda *a: None):
+    """Mux a prepared mix.wav, validate the result and generate the contact sheet."""
     dest = d / "final.tmp.mp4"
     subprocess.run(
         [
@@ -97,7 +114,6 @@ def finish(d, cues, w, tick=lambda *a: None):
         check=True,
     )
     tick("validating")
-    n = sum(c["frames"] for c in cues)
     dump(d / "ffprobe.json", qc(dest, n, w, True))
     dump(d / "quality.json", measure(dest, True))
     subprocess.run(
