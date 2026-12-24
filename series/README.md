@@ -93,3 +93,30 @@ The cut points only fit the original recordings.
 - The [World Bank discussion of Mumbai's topography](https://openknowledge.worldbank.org/bitstreams/cdf2f770-2dc2-5fb4-a2c8-c19c29d4258b/download#page=59) gives context for the land constraint. The map and floor plan are illustrative.
 - [MMRDA](https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-1/overview) reports a reduction in journey time from 71 to 21 minutes between Versova and Ghatkopar.
 - [Suri and Cropper, 2026](https://doi.org/10.1016/j.regsciurbeco.2026.104262) used assessed property values from 2011–18. Their estimated 6–8% relative increase compares areas within 1 km of Line 1 with those 1–3 km away after opening. This is specific to that study.
+
+### Photographic documentary cut
+
+Run this version with the soundtrack from the documentary MP4 or a matching
+28.8-second WAV. The original cartoon command above remains available.
+Install Inter Bold, DM Mono Regular and Bodoni Moda Italic for the original
+type treatment. Use the same Python and FFmpeg dependencies as above.
+
+```sh
+python -m series.documentary --audio Mumbai-Documentary.mp4 --out outputs/documentary
+```
+
+The opening question and salary comparison lead into the second voice at
+“Itna mehenga kyun?” The gap after “pachchees saal” is intentional.
+[documentary.py](documentary.py) contains the caption timing, shot order,
+animated measurements, projected apartment and schematic city geometry.
+Each of the 25 columns of the savings graphic represents one year of 12 salaries.
+299 monthly payments are highlighted after rounding to the nearest month.
+
+The three paired plates in [plates](plates/) are AI-generated illustrations,
+not photographs taken on location. The pictures depict the setting, while
+the figures follow the sources above. The score and new Hinglish recording
+were created with Sound. The effects are from the earlier cut.
+[documentary_mix.py](documentary_mix.py) preserves the mixing instructions
+for the private narration, score and effects WAVs, in that order, followed
+by an output WAV path. To reproduce the video without the stems, use the
+delivered MP4 as the audio input as shown above.

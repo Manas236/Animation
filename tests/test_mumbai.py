@@ -29,3 +29,28 @@ class MumbaiTests(unittest.TestCase):
                 first = frame(surface, start).tobytes()
                 self.assertNotEqual(first, frame(surface, start + 1.5).tobytes())
                 self.assertEqual(first, frame(surface, start).tobytes())
+
+    def test_documentary_timing_and_motion(self):
+        import skia
+        from series.documentary import FPS, FRAMES, SHOTS, TIMES, frame
+
+        for seq in (SHOTS, TIMES):
+            starts = [t for t, _ in seq]
+            self.assertEqual(starts, sorted(set(starts)))
+            self.assertEqual(starts[0], 0)
+            self.assertLess(starts[-1], FRAMES / FPS)
+
+        surface = skia.Surface(180, 320)
+        for start, shot in SHOTS:
+            with self.subTest(shot=shot.__name__):
+                first = frame(surface, start).tobytes()
+                self.assertNotEqual(first, frame(surface, start + 1.4).tobytes())
+                self.assertEqual(first, frame(surface, start).tobytes())
+
+    def test_documentary_plates(self):
+        from series.documentary import plate
+
+        for name in ("city", "work", "home"):
+            left, right = (plate(name, n) for n in range(2))
+            self.assertGreater(left.height(), left.width())
+            self.assertNotEqual(left.tobytes(), right.tobytes())
