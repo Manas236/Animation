@@ -120,3 +120,44 @@ were created with Sound. The effects are from the earlier cut.
 for the private narration, score and effects WAVs, in that order, followed
 by an output WAV path. To reproduce the video without the stems, use the
 delivered MP4 as the audio input as shown above.
+
+### Why is Mumbai so expensive? • 108-second cut
+
+The long version follows two equal-sized homes through a location and commute
+comparison. It keeps the previous shorts intact. For an offline render, place
+the delivered MP4 outside the output directory. This command extracts only its
+audio. All 3,240 frames are drawn again from code and the included plates.
+
+```sh
+python -m series.access --audio Mumbai-Access.mp4 --out outputs/access
+python -m series.access_titles --out outputs/access
+python -m unittest discover -s tests
+```
+
+Use the documentary dependencies above plus Oswald Bold for the covers.
+Add `--preview` to the first command for a 360×640 review copy. Full resolution
+is 1080×1920. Use a fresh output directory. The second command writes three
+cover JPGs and an SRT derived from the burned-in Hinglish caption timeline.
+The subtitle export includes a few on-screen explanatory cues during pauses.
+
+[access.py](access.py) holds the timings, scene functions and calculations.
+The map is a schematic. The two imagined BKC commutes take 20 and 90 minutes
+one way. Two trips save 140 minutes a day. These times and the supply graphic
+are examples, not survey data. The newspaper graphics are original summaries.
+The photographic illustrations are AI-generated, with camera moves and
+overlaid motion graphics. They do not identify actual properties or owners.
+
+Sound supplied the new chapter performances and original instrumental score.
+The effects come from the short version. [access_mix.py](access_mix.py)
+preserves mix levels and edit points for the six private chapter WAVs,
+followed by the score WAV, effects WAV and destination WAV. These edits depend
+on those takes. For a fresh voice recording, retime the captions as well.
+
+| Time | Figure | Source or calculation |
+| --- | --- | --- |
+| 00:23 | 1,000+ Mumbai redevelopment projects launched since 2020 | [JLL and NAREDCO, reported by Economic Times, September 2026](https://economictimes.indiatimes.com/industry/services/property-/-cstruction/mumbai-sees-redevelopment-boom-as-1000-plus-projects-reshape-housing-market/articleshow/134231805.cms) |
+| 00:33 | ₹14,948 per sq ft | [Knight Frank, H1 2026, Mumbai market average, p. 66](https://www.knightfrank.co.in/site-assets/research/india-real-estate--office-and-residential-market-report-h1-2026.pdf#page=66) |
+| 00:43 | ₹74.74 lakh | 500 × ₹14,948. The spoken figure rounds to about ₹75 lakh. Neighbourhood prices vary. Duties, fees and interiors are outside this example. |
+| 00:51 | 97,188 homes sold during 2025 | Same Knight Frank table, full-year sales column |
+| 01:11 | 69% EMI-to-income ratio | [Knight Frank Affordability Index, MMR, reported by Times of India, 3 July 2026](https://timesofindia.indiatimes.com/city/mumbai/mumbai-remains-indias-least-affordable-housing-market-despite-lower-home-loan-rates/amp_articleshow/132159743.cms) |
+| 01:22 | ₹69,000 EMI and ₹31,000 remaining | Applying the index ratio to an illustrative ₹1 lakh monthly income. This example is independent of the earlier flat price. |
