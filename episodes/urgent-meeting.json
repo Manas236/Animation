@@ -1,0 +1,16 @@
+{
+  "title": "The Urgent Meeting",
+  "music": "comedy",
+  "cast": {"narrator": ["am_michael", 1.12], "boss": ["bm_george", 1.05], "ravi": ["am_puck", 1.12], "dada": ["bm_lewis", 0.98]},
+  "scenes": [
+    {"place":"office","shot":"close","actor":"boss","speaker":"boss","act":"call","mood":"angry","line":"Urgent meeting.|*Right now!*","move":"punch","sound":"slam","pause":0.25},
+    {"place":"street","shot":"run","actor":"ravi","act":"idle","mood":"worry","light":"day","pet":"dog","line":"Ravi ran.","move":"in","pause":0.2},
+    {"place":"train","shot":"stand","actor":"ravi","act":"bag","mood":"tired","line":"He took|*three trains.*","move":"in","pause":0.25},
+    {"place":"street","shot":"run","actor":"ravi","act":"box","mood":"worry","light":"sunset","weather":"rain","line":"In the rain.","move":"out","pause":0.25},
+    {"place":"office","shot":"pair","left":"boss","right":"ravi","speaker":"ravi","act":"coffee","act2":"shrug","mood":"smug","other":"worry","line":"Sir! What's|the emergency?","move":"in","pause":0.3},
+    {"place":"office","shot":"close","actor":"boss","act":"think","mood":"curious","sound":"stop","move":"in","pause":1.1},
+    {"place":"office","shot":"pair","left":"boss","right":"ravi","speaker":"boss","act":"phone","act2":"idle","mood":"curious","other":"shock","line":"How do I|*unmute myself?*","move":"punch","pause":0.45},
+    {"place":"office","shot":"close","actor":"ravi","act":"facepalm","mood":"tired","sound":"drop","move":"in","pause":1.0},
+    {"place":"terrace","shot":"pair","left":"dada","right":"ravi","speaker":"dada","act":"coffee","act2":"shrug","mood":"happy","other":"sad","light":"sunset","pet":"dog","line":"And you studied|*engineering.*","move":"in","pause":1.2}
+  ]
+}

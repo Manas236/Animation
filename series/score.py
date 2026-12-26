@@ -8,6 +8,9 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 
+from .beats import make
+from .story import WORLD
+
 RATE = 48000
 TAU = np.pi * 2
 
@@ -18,7 +21,7 @@ def write(path, samples):
         f.writeframes((np.clip(samples, -1, 1) * 32760).astype("<i2").tobytes())
 
 
-def soundtrack(folder, series=False):
+def soundtrack(folder, series=False, style=None, seed=0):
     cues = json.loads((folder / "cues.json").read_text())
     size = sum(c["frames"] for c in cues) * 1600
     voice, fx, music = np.zeros((3, size))
@@ -239,6 +242,24 @@ def soundtrack(folder, series=False):
                         hit(h * beat, 0.093, 321)
                 if phrase and sound != "swish":
                     swish(t - 0.105, 0.36, 0.19)
+            elif place in WORLD:
+                if b.get("weather") == "rain" or place == "train":
+                    x = axis(duration)
+                    fade_edges = np.minimum(1, x * 25) * np.minimum(1, (x[-1] - x) * 25)
+                    wet = b.get("weather") == "rain"
+                    wash = noise(x, 2600 if wet else 210, 0.4)
+                    add(fx, t, (0.011 if wet else 0.016) * wash * fade_edges)
+                    if wet:
+                        for h in np.arange(0, duration, 0.11):
+                            note(fx, t + h, rng.uniform(900, 2200), 0.05, 0.005, "bell")
+                    else:
+                        for h in np.arange(0.1, duration, 0.86):
+                            hit(t + h, 0.3, 96)
+                            hit(t + h + 0.13, 0.24, 104)
+                if b["shot"] in ("walk", "run"):
+                    gap = 0.336 if b["shot"] == "walk" else 0.185
+                    for j, v in enumerate(np.arange(0.05, duration, gap)):
+                        hit(t + v, 0.2 if b["shot"] == "walk" else 0.34, 130 + 26 * (j % 2))
             else:
                 x = axis(duration)
                 rain = signal.sosfilt(
@@ -422,6 +443,24 @@ def soundtrack(folder, series=False):
                 if h % 8 == 0:
                     piano(t, base + 19, 1.54, 0.033 * energy)
                     piano(t, base + 27, 1.33, 0.026 * energy)
+        if style is None and all(c["scene"]["place"] in WORLD for c in cues):
+            style = "lofi"
+        if style == "none":
+            # Voice and effects only, ready for a song attached by Instagram.
+            music[:] = 0
+        elif style:
+            bed = make(style, size / RATE + 0.1, seed)[:size]
+            gate = np.ones(size)
+            for cue in cues:
+                if cue["scene"].get("sound") == "stop":
+                    k = cue["start"] * 1600
+                    gate[k : k + cue["frames"] * 1600] = 0
+            talk = signal.sosfilt(
+                signal.butter(1, 3.2, fs=RATE, output="sos"), np.abs(voice)
+            )
+            duck = 1 - 0.68 * np.clip(talk / (np.percentile(talk, 90) + 1e-6), 0, 1)
+            smooth = signal.sosfiltfilt(signal.butter(1, 9, fs=RATE, output="sos"), gate)
+            music[:] = 0.56 * bed * duck * smooth
         clock = axis(size / RATE)
         mix = voice + music + fx
         write(

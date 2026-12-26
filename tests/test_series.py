@@ -12,7 +12,8 @@ from unittest.mock import patch
 
 from engine import jobs, sound
 from scripts.install_kokoro import verify
-from series.story import SHOTS, read, validate, voice_track
+from series.library import pick_bed, pick_song, songs
+from series.story import ACTS, CHOICES, PEOPLE, SHOTS, WORLD, read, validate, voice_track
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,6 +47,65 @@ class EpisodeTests(unittest.TestCase):
                 data = example()
                 data["scenes"][0].update(fields)
                 validate(data)
+
+    def test_world_fields(self):
+        base = dict(place="street", shot="stand", actor="asha", pause=1)
+
+        def episode(**fields):
+            return dict(title="t", cast={}, scenes=[{**base, **fields}])
+
+        validate(episode(act="torch", pet="cat", weather="rain", light="night"))
+        validate({**episode(), "music": "uk_drill"})
+        validate({**episode(), "music": "none"})
+        for bad in [
+            {"act": "fly"},
+            {"act2": "wave"},
+            {"pet": "cow"},
+            {"light": "noon"},
+            {"place": "office", "weather": "rain"},
+            {"prop": "jar"},
+            {"shot": "sleep"},
+        ]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validate(episode(**bad))
+        with self.assertRaises(ValueError):
+            validate({**episode(), "music": "polka"})
+        with self.assertRaises(ValueError):
+            validate({**example(), "scenes": [{**example()["scenes"][0], "act": "wave"}]})
+
+    def test_library_rotation(self):
+        for channel in ("motivation", "brainrot", "cases"):
+            used = []
+            for _ in range(12):
+                used.append(pick_bed(channel, recent=used))
+            for a, b in zip(used, used[1:]):
+                self.assertNotEqual(a, b)
+        used = []
+        for _ in range(8):
+            song = pick_song("motivation", recent=used)
+            self.assertNotIn(song["title"], used)
+            self.assertNotEqual(song["mood"], "untagged")
+            used.append(song["title"])
+        rows = songs()
+        self.assertEqual(len({(r["title"], r["artist"]) for r in rows}), len(rows))
+        self.assertIsNone(pick_song("motivation", mood="no-such-mood"))
+
+    @unittest.skipUnless(
+        find_spec("scipy") and find_spec("numpy"), "optional cartoon renderer"
+    )
+    def test_music_beds(self):
+        import numpy as np
+
+        from series.beats import RATE, STYLES, make
+
+        for style in STYLES:
+            a = make(style, 4, 1)
+            self.assertEqual(len(a), 4 * RATE)
+            self.assertTrue(np.isfinite(a).all())
+            self.assertLessEqual(np.abs(a).max(), 1)
+            self.assertGreater(np.sqrt((a**2).mean()), 0.05)
+            np.testing.assert_array_equal(a, make(style, 4, 1))
+            self.assertLess(np.corrcoef(a, make(style, 4, 2))[0, 1], 0.98)
 
     def test_script_limits(self):
         for k, v in [
@@ -150,6 +210,26 @@ class EpisodeTests(unittest.TestCase):
                 dict(shot="cart", place="market", actor="ravi"),
             ]
         )
+        # Every new shot, action, pet, light and character appears at least once.
+        acts, people = list(ACTS), list(PEOPLE)
+        k = 0
+        for place in WORLD:
+            for shot in sorted(SHOTS[place]):
+                b = dict(place=place, shot=shot, light=CHOICES["light"][k % 3])
+                if shot == "pair":
+                    b.update(left=people[k % 6], right=people[(k + 1) % 6])
+                    b.update(act=acts[k % 23], act2=acts[(k + 7) % 23])
+                elif shot != "wide":
+                    b["actor"] = people[k % 6]
+                    if shot != "sleep":
+                        b["act"] = acts[k % 23]
+                if place in ("street", "terrace"):
+                    b["weather"] = CHOICES["weather"][k % 2]
+                b["pet"] = CHOICES["pet"][k % 2]
+                validate(dict(title="t", cast={}, scenes=[{**b, "pause": 1}]))
+                scenes.append(b)
+                k += 1
+        self.assertGreaterEqual(k, len(acts))
         self.assertEqual(
             {(b["place"], b["shot"]) for b in scenes},
             {(k, v) for k, names in SHOTS.items() for v in names},

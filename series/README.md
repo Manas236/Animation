@@ -25,7 +25,17 @@ This is a complete two-shot episode. Try replacing the lines and keeping the act
 | market | bell | solo, run, cart | pair |
 | home | window, bell, serve, split | solo | table |
 
-- Choose `ravi`, `nico` or `mum`. A pair needs two different characters. The feed and swipe shots show the selected actor on a phone. The watch and start clocks are drawn for a fifteen-second challenge. The rush clock accelerates to an hour.
+| street, office, school, bedroom, train, terrace | wide | stand, walk, run, sit, close (bedroom also has sleep) | pair |
+
+The six places in the last row are mix-and-match. They also accept:
+
+- `act` (and `act2` for the right character in a pair): idle, wave, point, phone, call, read, umbrella, coffee, eat, think, cheer, facepalm, shrug, clap, namaste, bag, box, torch, stretch, dance, type, write, trophy.
+- `light`: day, sunset or night. `pet`: cat or dog. `weather`: rain or wind, on the street and terrace only.
+- An episode-level `music` style from the [music library](../library/README.md), or `none`.
+
+See [Pick the Next Light](../episodes/next-light.json) and [The Urgent Meeting](../episodes/urgent-meeting.json).
+
+- Choose `ravi`, `nico`, `mum`, `asha`, `dada` or `boss`. A pair needs two different characters. The feed and swipe shots show the selected actor on a phone. The watch and start clocks are drawn for a fifteen-second challenge. The rush clock accelerates to an hour.
 - A spoken `line` uses the narrator unless you set `speaker` to a character in that shot. Put every speaking role in `cast` with an installed English voice and a speed from 0.75 to 1.4. See [The Little Brass Bell](../episodes/brass-bell.json) for four voices.
 - Use `|` to split captions and asterisks to highlight a phrase in gold. Each phrase can have up to 24 visible characters. These marks are silent. The words set the length of the shot. Caption timing is estimated within the recorded line.
 - Add `pause` in seconds after a line, from 0 to 6, default 0.12. For a shot without speech, omit the line and set a pause from 0.25 to 6. Leave time for the last sound to decay.

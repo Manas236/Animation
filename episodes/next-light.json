@@ -1,0 +1,17 @@
+{
+  "title": "Pick the Next Light",
+  "music": "cinematic",
+  "cast": {"narrator": ["am_michael", 1.02]},
+  "scenes": [
+    {"place":"street","shot":"stand","actor":"asha","act":"umbrella","mood":"sad","light":"night","weather":"rain","line":"Eleven streets|from home.|*In the rain.*","move":"in","pause":0.35},
+    {"place":"street","shot":"close","actor":"asha","act":"umbrella","mood":"worry","light":"night","weather":"rain","line":"So she stopped|counting streets.","move":"in","pause":0.4},
+    {"place":"street","shot":"walk","actor":"asha","act":"umbrella","mood":"curious","light":"night","weather":"rain","line":"She picked|*one lamppost.*","move":"out","pause":0.3},
+    {"place":"street","shot":"walk","actor":"asha","act":"umbrella","mood":"gentle","light":"night","weather":"rain","pet":"cat","line":"Just get|to that one.","move":"still","pause":0.35},
+    {"place":"street","shot":"stand","actor":"asha","act":"point","mood":"happy","light":"night","pet":"cat","line":"Then she picked|another.","move":"in","pause":0.2},
+    {"place":"street","shot":"run","actor":"asha","act":"idle","mood":"happy","light":"night","pet":"cat","line":"And another.","move":"out","pause":0.35},
+    {"place":"bedroom","shot":"sleep","actor":"asha","mood":"relief","light":"night","pet":"cat","line":"That's how|*she got home.*","move":"in","pause":0.7},
+    {"place":"office","shot":"sit","actor":"ravi","act":"type","mood":"tired","light":"night","line":"That thing you|keep putting off?|Same street.","move":"in","pause":0.4},
+    {"place":"terrace","shot":"close","actor":"ravi","act":"idle","mood":"brave","light":"sunset","line":"Don't look at|all of it.","move":"still","pause":0.3},
+    {"place":"terrace","shot":"stand","actor":"asha","act":"wave","mood":"happy","light":"sunset","pet":"cat","weather":"wind","line":"Pick the|*next light.*","move":"out","pause":1.2}
+  ]
+}

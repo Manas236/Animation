@@ -1,0 +1,14 @@
+{
+  "look": "documentary",
+  "cast": [],
+  "places": [],
+  "beds": [
+    "investigate",
+    "cinematic",
+    "sad_hindi"
+  ],
+  "bed_cooldown": 1,
+  "song_cooldown": 2,
+  "place_cooldown": 0,
+  "allow_explicit": false
+}

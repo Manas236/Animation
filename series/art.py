@@ -370,6 +370,17 @@ def limb(start, end, w, fill):
     line(*start, *end, fill, w)
 
 
+# shirt, shade, belt, hair, size. Keys match story.PEOPLE.
+OUTFITS = {
+    "r": ("ef5040", "b33332", "ffce55", "4a2728", 1),
+    "n": ("1da4a3", "106471", "ffeea7", "302233", 1),
+    "m": ("ba4562", "802c50", "ffc659", "302233", 1),
+    "a": ("f7b733", "c97f1f", "fff6df", "33222c", 0.84),
+    "d": ("8aa668", "5f7a48", "fff1cf", "e9e4dc", 0.97),
+    "b": ("44536f", "2c3852", "d84238", "3a2b2e", 1.05),
+}
+
+
 def actor(
     who,
     x,
@@ -389,13 +400,9 @@ def actor(
     free_arm=False,
 ):
     ravi = who == "r"
-    shirt, shade, belt = (
-        ("ef5040", "b33332", "ffce55") if ravi else ("1da4a3", "106471", "ffeea7")
-    )
+    shirt, shade, belt, hair, size = OUTFITS[who]
+    s *= size
     mum = who == "m"
-    if mum:
-        shirt, shade, belt = "ba4562", "802c50", "ffc659"
-    hair = "4a2728" if ravi else "302233"
     step = sin(t * 17) * run
     lift = abs(cos(t * 17)) * run
     bounce = lift * 12 + sin(t * 5) * 2
@@ -430,6 +437,13 @@ def actor(
                 )
                 path([(-30, 0), (0, 7, 33, 1)], None, INK, 4)
                 path([(-21, -66), (-8, -40, 3, -38), (24, -64)], belt, INK, 2.6)
+                if who == "b":
+                    poly([(-13, -64), (0, -47), (13, -64)], "fff6df", INK, 2)
+                    poly([(-5, -53), (5, -53), (8, -18), (0, -8), (-8, -18)], RED, INK, 2)
+                if who == "d":
+                    line(0, -40, 0, 2, "5f7a48", 2)
+                    for v in (-32, -20, -8):
+                        ellipse(0, v, 2, 2, "fff1cf")
                 if mum:
                     path(
                         [(-27, -53), (7, -34, 24, -14), (34, 1), (11, -16, -32, -43)],
@@ -474,6 +488,13 @@ def actor(
                         ellipse(0, -13, 60, 58, hair, INK, 3)
                         ellipse(-20, -63, 31, 23, hair, INK, 3)
                         path([(-41, -51), (-13, -72, 4, -55)], None, GOLD, 4)
+                    if who == "a":
+                        for side in (-1, 1):
+                            swing = 4 * sin(t * 5 + side) + 9 * run * sin(t * 17)
+                            limb((side * 48, 6), (side * 66 + swing, 50), 15, hair)
+                            ellipse(side * 66 + swing, 60, 8, 11, hair, INK, 2.6)
+                            ellipse(side * 63 + swing, 46, 9, 6, RED, INK, 2.2)
+                        ellipse(0, -12, 58, 55, hair, INK, 3)
                     for side in (-1, 1):
                         ellipse(side * 51, 12, 10, 13, "f6b97c", INK, 3)
                     ellipse(0, 0, 55, 54, SKIN, INK, 4)
@@ -552,6 +573,55 @@ def actor(
                                 3.2,
                             )
                             line(-38, -25, 7, -32, "ff9d66", 2.5)
+                    elif who == "a":
+                        path(
+                            [
+                                (-53, 2),
+                                (-60, -50, -22, -60),
+                                (24, -72, 48, -38),
+                                (58, -16, 53, 2),
+                                (47, -14, 34, -26),
+                                (22, -13, 9, -27),
+                                (-6, -12, -20, -27),
+                                (-34, -12, -42, -22),
+                                (-48, -12, -53, 2),
+                            ],
+                            hair,
+                            INK,
+                            3,
+                        )
+                        path([(-36, -38), (-20, -55, 4, -52)], None, "6b4a55", 4)
+                    elif who == "d":
+                        for side in (-1, 1):
+                            path(
+                                [
+                                    (side * 40, -34),
+                                    (side * 68, -36, side * 62, -6),
+                                    (side * 66, 14, side * 50, 14),
+                                    (side * 47, -8, side * 40, -34),
+                                ],
+                                hair,
+                                INK,
+                                2.8,
+                            )
+                        path([(-22, -44), (0, -52, 20, -45)], None, "e8c08a", 2.5)
+                        path([(-17, -36), (0, -42, 16, -36)], None, "e8c08a", 2.2)
+                    elif who == "b":
+                        path(
+                            [
+                                (-52, 0),
+                                (-62, -46, -30, -56),
+                                (10, -70, 44, -44),
+                                (58, -26, 52, 0),
+                                (47, -18, 38, -32),
+                                (0, -46, -34, -30),
+                                (-46, -20, -52, 0),
+                            ],
+                            hair,
+                            INK,
+                            3,
+                        )
+                        path([(-30, -46), (0, -60, 26, -48)], None, "7b6263", 3)
                     else:
                         path(
                             [
@@ -676,6 +746,36 @@ def actor(
                                 [(-10, 21), (1, 23, 12, 20), (4, 28, -8, 26, -10, 21)],
                                 "ffffff",
                                 None,
+                            )
+                    if who == "d":
+                        with pose(5 * look, 1):
+                            for side in (-1, 1):
+                                ellipse(side * 20, 5, 16, 15, "30bfe8f0", INK, 2.8)
+                            line(-4, 4, 4, 4, INK, 2.8)
+                            path(
+                                [
+                                    (0, 13),
+                                    (-20, 11, -23, 22),
+                                    (-10, 21, 0, 18),
+                                    (10, 21, 23, 22),
+                                    (20, 11, 0, 13),
+                                ],
+                                hair,
+                                INK,
+                                2.2,
+                            )
+                    if who == "b":
+                        with pose(5 * look, 1):
+                            path(
+                                [
+                                    (0, 13),
+                                    (-13, 11, -16, 19),
+                                    (0, 17, 16, 19),
+                                    (13, 11, 0, 13),
+                                ],
+                                hair,
+                                INK,
+                                1.6,
                             )
                     if mood in ("worry", "tired") or (run and mood != "smug"):
                         for j in range(2):

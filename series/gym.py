@@ -221,7 +221,7 @@ def trainer(who, mood, g, t, u, shot, jaw=0):
                 h = -52 - f * 72
                 ex = d * (36 + 13 * f)
                 ey = -77 - 5 * f
-            shade = {"r": "c73535", "n": "167f82", "m": "aa3c65"}[who]
+            shade = {"r": "c73535", "n": "167f82", "m": "aa3c65"}.get(who, a.OUTFITS[who][1])
             a.limb((d * 24, -107), (ex, ey), 13, shade)
             a.limb((ex, ey), (x, h), 11, SKIN)
             if shot == "rope":
@@ -354,7 +354,7 @@ def gymshot(b, g, t, u, jaw):
             down = ease((h - 386) / 130)
             x1 = 170 + d * (49 + 27 * down)
             y1 = min(493, h + 11 + d * 6)
-            a.limb((x0, y0), (x1, y1), 23, "c23434" if who == "r" else "157378")
+            a.limb((x0, y0), (x1, y1), 23, "c23434" if who == "r" else a.OUTFITS[who][1])
             if h >= 432:
                 ellipse(x1, y1, 17, 18, SKIN, INK, 3)
         with pose(170, h, 1.1, 7):

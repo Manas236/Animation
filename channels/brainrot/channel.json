@@ -1,0 +1,32 @@
+{
+  "look": "cartoon",
+  "cast": [
+    "nico",
+    "ravi",
+    "boss",
+    "mum",
+    "dada",
+    "asha"
+  ],
+  "places": [
+    "market",
+    "home",
+    "street",
+    "office",
+    "school",
+    "bedroom",
+    "train",
+    "terrace"
+  ],
+  "beds": [
+    "comedy",
+    "bhangra",
+    "uk_grime",
+    "phonk",
+    "trap"
+  ],
+  "bed_cooldown": 2,
+  "song_cooldown": 8,
+  "place_cooldown": 3,
+  "allow_explicit": true
+}

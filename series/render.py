@@ -4,6 +4,7 @@ import os
 import subprocess
 import time
 from pathlib import Path
+from zlib import crc32
 
 from engine.jobs import dump, qc
 from engine.quality import measure
@@ -76,11 +77,11 @@ def encode_frames(d, w, frames):
             raise RuntimeError("Video encoder failed")
 
 
-def finish(d, cues, w, tick=lambda *a: None):
+def finish(d, cues, w, tick=lambda *a: None, style=None, seed=0):
     from .score import soundtrack
 
     tick("composing")
-    soundtrack(d, series=True)
+    soundtrack(d, series=True, style=style, seed=seed)
     mux_and_check(d, sum(c["frames"] for c in cues), w, tick)
 
 
@@ -153,7 +154,8 @@ def produce(d, data, preview=False, tick=lambda *a: None):
     speech = time.monotonic()
     picture(d, cues, width, lambda i: tick("rendering", i))
     visuals = time.monotonic()
-    finish(d, cues, width, tick)
+    # The title picks the tune, so a re-render of one episode sounds the same.
+    finish(d, cues, width, tick, data.get("music"), crc32(data["title"].encode()))
     dump(
         d / "timings.json",
         dict(

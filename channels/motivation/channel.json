@@ -1,0 +1,36 @@
+{
+  "look": "cartoon",
+  "cast": [
+    "ravi",
+    "asha",
+    "dada",
+    "nico",
+    "mum"
+  ],
+  "places": [
+    "gym",
+    "home",
+    "street",
+    "office",
+    "school",
+    "bedroom",
+    "train",
+    "terrace"
+  ],
+  "beds": [
+    "cinematic",
+    "uplift",
+    "phonk",
+    "hindi_lofi",
+    "uk_drill",
+    "sad_hindi",
+    "bollywood_anthem",
+    "trap",
+    "lofi",
+    "boombap"
+  ],
+  "bed_cooldown": 4,
+  "song_cooldown": 8,
+  "place_cooldown": 3,
+  "allow_explicit": true
+}

@@ -5,7 +5,7 @@ import math
 import re
 import wave
 
-PEOPLE = {"ravi": "r", "nico": "n", "mum": "m"}
+PEOPLE = {"ravi": "r", "nico": "n", "mum": "m", "asha": "a", "dada": "d", "boss": "b"}
 MOODS = "happy tired worry angry smug shock relief gentle curious sad brave".split()
 SHOTS = {
     "gym": set(
@@ -13,6 +13,21 @@ SHOTS = {
     ),
     "market": {"bell", "solo", "pair", "run", "cart"},
     "home": {"window", "bell", "table", "solo", "serve", "split"},
+}
+# Mix-and-match sets. Any act, light and pet works with any of these shots.
+WORLD = ("street", "office", "school", "bedroom", "train", "terrace")
+WORLD_SHOTS = {"wide", "stand", "walk", "run", "sit", "close", "pair"}
+SHOTS.update({p: WORLD_SHOTS | ({"sleep"} if p == "bedroom" else set()) for p in WORLD})
+ACTS = (
+    "idle wave point phone call read umbrella coffee eat think cheer facepalm shrug "
+    "clap namaste bag box torch stretch dance type write trophy"
+).split()
+CHOICES = {
+    "act": ACTS,
+    "act2": ACTS,
+    "light": ("day", "sunset", "night"),
+    "weather": ("rain", "wind"),
+    "pet": ("cat", "dog"),
 }
 PROPS = {
     "solo": {"jar", "crumbs", "coin", "bread"},
@@ -22,7 +37,8 @@ PROPS = {
 }
 SOUNDS = "chime swish ding double drop rain plate resonate tear slide last resolve steps coin wheels tap tick wind stop slam metal plant skip steel go".split()
 FIELDS = (
-    "shot place speaker line pause actor left right mood other prop move sound".split()
+    "shot place speaker line pause actor left right mood other prop move sound "
+    "act act2 light weather pet".split()
 )
 
 
@@ -31,8 +47,17 @@ def number(value, lo, hi):
 
 
 def validate(data):
-    if not isinstance(data, dict) or set(data) != {"scenes", "title", "cast"}:
+    if not isinstance(data, dict) or set(data) - {"music"} != {
+        "scenes",
+        "title",
+        "cast",
+    }:
         raise ValueError("An episode needs title, cast and scenes")
+    if "music" in data:
+        from .beats import STYLES
+
+        if data["music"] != "none" and data["music"] not in STYLES:
+            raise ValueError("Unknown music style")
     if not isinstance(data["title"], str) or not 1 <= len(data["title"]) <= 90:
         raise ValueError("Give the episode a short title")
     cast = data["cast"]
@@ -80,6 +105,11 @@ def validate(data):
                 "lift",
                 "sprint",
                 "press",
+                "stand",
+                "walk",
+                "sit",
+                "close",
+                "sleep",
             )
             else []
         )
@@ -96,7 +126,21 @@ def validate(data):
             b.get("move", "in") in ("in", "out", "punch", "still"),
             "invalid camera move",
         )
-        require("prop" not in b or b["prop"] in PROPS.get(shot, ()), "invalid prop")
+        world = b["place"] in WORLD
+        require(
+            "prop" not in b or (not world and b["prop"] in PROPS.get(shot, ())),
+            "invalid prop",
+        )
+        for k, allowed in CHOICES.items():
+            require(k not in b or (world and b[k] in allowed), f"invalid {k}")
+        require("act2" not in b or shot == "pair", "act2 needs a pair")
+        require(
+            "act" not in b or shot not in ("wide", "sleep"), "this shot has no action"
+        )
+        require(
+            "weather" not in b or b["place"] in ("street", "terrace"),
+            "weather needs an outdoor place",
+        )
         require("sound" not in b or b["sound"] in SOUNDS, "unknown effect")
         require(
             all(b.get(k, "happy") in MOODS for k in ["mood", "other"]),

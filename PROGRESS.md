@@ -38,3 +38,7 @@ Local AI verification: actual CPU Ollama GGUF (Qwen family, Q4_K_M, 1.1 GB) gene
 ## 22 December 2026 · Cartoon Shorts
 
 Added an offline cartoon renderer, three editable examples and a separate reproduction path for The Crate Race. The Cartoon series panel opens with Keep the Next Fifteen. Its 13 gym shots use a single narrator, a phone timer, exercise animation, percussion and synchronized effects. The four educational styles remain available. See the [shot guide](series/README.md) and [render evidence](QA_REPORT.md).
+
+## 26 December 2026 · Library and music
+
+Added three characters (Asha, Dada, Boss), a cat and a dog, six mix-and-match places, three lights, rain and wind, and 23 body actions in `series/world.py`. Added fourteen original music styles, a 108-song list, per-channel folders and rotation. Two new example episodes and a music showcase rendered at 1080x1920 and passed the existing checks. Not done: the Instagram song lookup has only been written against Meta's documentation, it has not run against a live account. Songs marked `untagged` need a listen. Nothing yet writes scripts automatically or enforces the place cooldown.
